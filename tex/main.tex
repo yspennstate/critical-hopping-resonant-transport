@@ -1,0 +1,633 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{microtype}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\calA}{\mathcal{A}}
+
+\title{Quantum Transport Through Resonant Pairs in Critical Random Hopping Strips}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish rigorous annealed and quenched quantum transport laws for critical one-dimensional and fixed-width chiral random hopping strips. Under a QR-frame criticality condition on genuinely coupled strips, coherent time-averaged transfer into distances of order $\log^2 T$ has exact order $(\log T)^{-2}$, while the unfiltered mean absolute displacement grows at least as $c\log\log T$, refuting the heuristic scaling of Krapivsky and Luck. For scalar i.i.d.\ bonds, including arbitrary atomic and binary laws without a Lebesgue density assumption, we prove matching unfiltered bounds at every moment order $q > 0$. In contrast, for a fixed launch in almost every critical scalar realization, all position moments remain uniformly bounded in time while shell amplitudes decay as $\exp[-R^{1/2+o(1)}]$. We determine the exact rare-sample power-law moment tails $x^{-1/q}$, iterated-logarithm attenuation envelopes, reflected-Brownian square-root limit law with strict open-boundary cubic enhancement, and quantitative disordered-waveguide protocols.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+One-dimensional tight-binding systems with pure off-diagonal disorder exhibit a celebrated chiral criticality at zero energy, originating in Dyson's singular density of states~\cite{Dyson53} and Eggarter and Riedinger's diverging localization length~\cite{ER78}. In the physics of random antiferromagnetic spin chains and chiral-symmetric topological transitions (Altland--Zirnbauer class AIII and BDI), real-space renormalization~\cite{Fisher94}, supersymmetry~\cite{BF97}, zero-mode transfer analysis~\cite{BMF00}, critical wave-function scaling~\cite{EM08}, strong-disorder topological invariants~\cite{MSHP14}, and photonic quantum-walk probes~\cite{Bagrets21} all center on the logarithmic transport produced by rare low-energy resonant pairs spanning distance $R \asymp \log^2 T$. Yet the rigorous dynamical picture has remained incomplete in three respects: heuristic annealed moment predictions~\cite{KL11} disagreed with the resonant-pair mechanism at the marginal first moment and above, finite-volume logarithmic bounds for chiral topological transitions~\cite{MSB26} left open infinite-volume and marginal lower bounds as well as matching unfiltered upper bounds for atomic (binary) disorder, and the sharp quantitative contrast between diverging annealed moments and uniformly bounded quenched single-sample trajectories had not been determined down to exact tails, iterated-logarithm envelopes, and reflected-Brownian limit laws.
+
+We resolve all three questions with self-contained proofs. Section~\ref{sec:strip} formulates the fixed-width $d$-channel chiral random hopping strip and proves Theorem~\ref{thm:strip}: coherent time-averaged transfer into the resonant shell $[0.1\lambda\log^2 T, \lambda\log^2 T]$ has exact order $(\log T)^{-2}$, filtered $q$-th moments have order $(\log T)^{2q-2}$, and the unfiltered marginal first moment grows at least as $c\log\log T$ in both infinite and finite volume, refuting Eq.~(2.25) of~\cite{KL11}. Section~\ref{sec:scalar} establishes matching unfiltered upper and lower bounds at every moment order $q > 0$ for scalar i.i.d.\ bonds with bounded Lebesgue density (Theorem~\ref{thm:density}), together with an explicit two-channel ballistic counterexample (Proposition~\ref{prop:ballistic}) proving that the general strip hypotheses alone permit linear growth in an additional channel. Section~\ref{sec:nodensity} removes the Lebesgue density assumption entirely (Theorem~\ref{thm:binary}) using projective angular dispersion and truncated characteristic-polynomial exceptional sets, covering arbitrary binary and atomic bond laws.
+
+Section~\ref{sec:quenched} establishes the annealed-versus-quenched dichotomy: in almost every critical scalar realization, every position moment from a fixed launch remains uniformly bounded in time and the maximal shell amplitude decays as $\exp[-R^{1/2+o(1)}]$ (Theorem~\ref{thm:quenched}). Section~\ref{sec:envelopes} characterizes the rare samples driving the annealed divergence, proving exact power-law moment tails $\Prob(Y_q > x) \asymp x^{-1/q}$ and the exact lower attenuation envelope (Theorem~\ref{thm:rare}), followed by sharp moderate deviations and the iterated-logarithm upper envelope $\limsup(-\log A_R)/\sqrt{R\log\log R} = \sigma$ (Theorem~\ref{thm:lil}). Section~\ref{sec:brownian} proves joint convergence of the rescaled damped shell attenuation to a reflected Brownian motion on $[0,a]$ (Theorem~\ref{thm:brownian}) and proves that open truncation at $2R$ strictly increases the cubic lower-tail coefficient ($C_{\mathrm{open}} > C_\infty > 0$ for every $a,\sigma > 0$), together with a simultaneous shrinking-threshold limit (Corollary~\ref{cor:shrink}) and an exact rational inward parity identity (Proposition~\ref{prop:parity}). Section~\ref{sec:protocol} translates these theorems into concrete photonic waveguide experiments matched verbatim to the $101$-waveguide array of Kondakci et al.~\cite{Kondakci16}, and Section~\ref{sec:numerics} summarizes our independent $50$-digit ARB, exact rational, and tight-binding verifications.
+
+\section{Resonant-pair transport in coupled random hopping strips}\label{sec:strip}
+
+Consider a chiral strip with two $d$-component sublattices $x, y$ at each cell $j$ (all of $\Z$ or $N$ consecutive cells with missing boundary terms deleted). Let $(D_j, A_j)$ be i.i.d.\ pairs of invertible $d\times d$ matrices with norms and inverse norms bounded by a deterministic constant $B \ge 1$ (dependence inside each pair is allowed). For deterministic real detuning $\mu$, define the chiral block Hamiltonian and unitary evolution
+\begin{equation}\label{eq:model_H}
+(Qx)_j = D_j(x_j - e^\mu A_j x_{j-1}), \qquad
+H = \begin{pmatrix} 0 & Q^* \\ Q & 0 \end{pmatrix}, \qquad
+U(t) = e^{-itH}.
+\end{equation}
+Starting at any fixed left endpoint with orthonormal frame $F_0 = I$, factor $A_j F_{j-1} = F_j R_j$ by column QR orthonormalization with positive real diagonal entries $R_{j,kk} > 0$ in the upper triangular factor $R_j$. Assume the factors $R_j$ are i.i.d.\ with
+\begin{equation}\label{eq:qr_hyp}
+X_j = \log R_{j,11}, \qquad \E X_j = 0, \qquad v = \E X_j^2 > 0, \qquad \E\log R_{j,kk} < 0 \quad (2 \le k \le d).
+\end{equation}
+Right orthogonal (or unitary) invariance of $A_j$ guarantees the i.i.d.\ property of $R_j$ without requiring a density. Two concrete examples satisfy~\eqref{eq:qr_hyp}:
+\begin{enumerate}
+\item \emph{Scalar i.i.d.\ bonds ($d=1$):} For i.i.d.\ positive bonds $V_n$ bounded above and away from zero with nonconstant $\log V_n$, set $D_j = V_{2j}$ and $A_j = V_{2j-1}/V_{2j}$. At $\mu = 0$, alternating site signs remove the minus signs in~\eqref{eq:model_H} without changing transition probabilities, recovering the standard physical-site chain $\ldots, y_j, x_j, y_{j+1}, x_{j+1}, \ldots$ with i.i.d.\ bond magnitudes.
+\item \emph{Genuinely coupled two-channel strip ($d=2$):} Take $D_j = I$ and $A_j = c\,\diag(r, 1)\,O_j$ ($r > 1$) with independent uniform planar rotations $O_j$ and $\log c = -\E\log\|\diag(r,1)O_j e_1\|$. At $r = 4$, writing $|\frac{5}{2}e^{i\theta} + \frac{3}{2}e^{-i\theta}|$ and integrating $\log(1 + \frac{3}{5}e^{-2i\theta})$ term by term gives $\log c = -\log(5/2)$, hence $c = 0.4$ identically, while $\det A_j = c^2 r = 0.64 < 1$ forces $\E\log R_{j,22} = \log(0.64) < 0$.
+\end{enumerate}
+
+Let $P_j$ denote the projection onto cell $j$. For any operator kernel $V(t)$ and distance weight $f$, define
+\begin{equation}\label{eq:LV_def}
+L_V(f; T) = \frac{1}{2dT}\int_0^T \E\sum_k f(|k - j|)\|P_k V(t) P_j\|_\HS^2\,dt,
+\end{equation}
+with $j = 0$ in infinite volume and averaged over all $N$ launch cells $j$ in a finite sample, so $L_U(1; T) = 1$. Set the coherent time-averaging filter $S_w = (2w)^{-1}\int_{-w}^w U(u)\,du$ and take either $F = S_{T^{1/2}}$ or $F = S_{T^{1/2}} - S_{T^{9/10}}$, putting $V(t) = U(t) F$ (coherent amplitude averaging before squaring, with no renormalization).
+
+\begin{theorem}[Coupled-strip resonant-pair transport]\label{thm:strip}
+Fix finite $K \ge 0$ and any $\lambda > 0$. Set $h = \log T$, $a = 0.1\lambda$, $b = \lambda$, $C_0 = 2\lambda$, and $J_h = [ah^2, bh^2]$. Under~\eqref{eq:model_H}--\eqref{eq:qr_hyp}, there exist positive constants $c, C, h_0$ depending only on $K, \lambda$, and the cell law such that for all $h \ge h_0$, $|\mu| \le K/h$, and either infinite volume or $N \ge C_0 h^2$,
+\begin{equation}\label{eq:shell_order}
+L_U(\one_{J_h}; T) \ge c h^{-2}, \qquad
+c h^{-2} \le L_V(\one_{J_h}; T) \le L_V(1; T) \le C h^{-2}.
+\end{equation}
+Consequently, for every $q > 0$ (with constants depending also on $q$) and at the marginal first moment ($r$ denoting distance),
+\begin{equation}\label{eq:strip_moments}
+L_V(r^q \one_{J_h}; T) \asymp h^{2q-2}, \qquad
+L_U(r^q; T) \ge c_q h^{2q-2}, \qquad
+L_U(r; T) \ge c \log h.
+\end{equation}
+For the infinite i.i.d.\ scalar chain at $\mu = 0$, the unfiltered bounds in~\eqref{eq:strip_moments} hold for any fixed physical launch site with physical site distance.
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1: Directed inverse comparison.} On a segment of cells $0, \ldots, m$ with frame $F_0 = I$, put $S_i' = \sum_{j=1}^i (X_j + \mu)$ ($S_0' = 0$). The open inverse $G = Q_{\mathrm{seg}}^{-1}$ has blocks $G_{ij} = e^{(i-j)\mu} A_i \cdots A_{j+1} D_j^{-1}$ ($i \ge j$) and $0$ ($i < j$). In moving frames, $A_i\cdots A_{j+1}$ is upper triangular with $(1,1)$ entry $e^{S_i' - S_j'}$ giving $\|G_{ij}\| \ge B^{-1} e^{S_i' - S_j'}$. Dividing each triangular factor by its $(1,1)$ entry leaves entries bounded by $B^2$ and diagonals $k > 1$ with strictly negative mean log, hence exponential moment $\le 1$ at a small common $s > 0$. By Markov's inequality and a union bound over $d(m+1)^2$ intervals, for any $p > 0$ and large $m$, outside probability $m^{-p}$,
+\begin{equation}\label{eq:G_comp}
+B^{-1} e^{S_i' - S_j'} \le \|G_{ij}\| \le m^{C_p} e^{S_i' - S_j'} \qquad (0 \le j \le i \le m),
+\end{equation}
+summing over at most $d^{d+1}(m+1)^d$ index-change paths (for $d=1$,~\eqref{eq:G_comp} is deterministic).
+
+\textbf{Step 2: Resonant-pair walk tube and boundary errors.} Let $g_{\mathrm{p}}$ be piecewise linear through $(0, 1.6), (0.3, 0), (0.7, 0.75), (1, -0.85)$. For a large fixed multiple $J_0$ of $10$, put $m = J_0\lfloor \lambda h^2 / J_0 \rfloor$. Subdividing into $J_0$ blocks of $n = m/J_0$ steps on linear pieces and applying exponential tilting $e^{t X_j - \ell(t)}$ ($\ell(t) = \log\E e^{t X_1}$, with each block's tilt $t = O(1/h)$ chosen from the block's starting value so prior deviations are corrected rather than accumulated across blocks) with centered exit probability $\le 2vn/(\delta h)^2 < 1/2$ ($\delta = 0.004$) and bounded log-likelihood per block shows that the event
+\begin{equation}\label{eq:tube_event}
+\max_{0 \le i \le m} \big|S_i' - h\big(g_{\mathrm{p}}(i/m) - g_{\mathrm{p}}(0)\big)\big| \le 0.01 h
+\end{equation}
+together with~\eqref{eq:G_comp} ($p=4$) holds with probability at least $p_0/2 > 0$ uniformly in $|\mu| \le K/h$.
+
+On this good segment, set $s_0 = 1/\|G\|$ and pick unit singular vectors $x, y$ with $G y = x/s_0$, $G^* x = y/s_0$ ($Q_{\mathrm{seg}} x = s_0 y$, $Q_{\mathrm{seg}}^* y = s_0 x$). The maximum directed rise of $g_{\mathrm{p}}$ is $0.75$ (attained between $0.3$ and $0.7$), giving $e^{-0.78h} \le s_0 \le e^{-0.72h}$. Let $L_0 = \{j : j/m \in [0.2, 0.4]\}$ and $R_0 = \{i : i/m \in [0.6, 0.8]\}$; restricted rises outside $L_0$ or $R_0$ are at most $0.5625$, so $\|x_{R_0^c}\| + \|y_{L_0^c}\| \le 2e^{-0.12h}$. On rows $i/m \le 0.25$ and columns $j/m \ge 0.75$, directed rises are at most $0$, giving $\|x_{i/m\le 0.25}\| + \|y_{j/m\ge 0.75}\| \le 2e^{-0.69h}$. Splitting $y_0 = s_0(G^* x)_0$ at $0.25$ and $x_m = s_0(G y)_m$ at $0.75$ (where the remaining rise is at most $-0.85$) gives the boundary leakage bound $\|y_0\| + \|x_m\| \le 4e^{-1.38h}$.
+
+\textbf{Step 3: Two-level resonant transfer and coherent upper bound.} Extending $x, y$ by zero to the full strip and embedding them via $J$ against the $2\times 2$ off-diagonal matrix $M$ with entries $s_0$, we have $\|HJ - JM\| \le C e^{-1.38h}$. Duhamel's formula gives $\|U(t)J - J e^{-itM}\| \le C|t| e^{-1.38h} = o(1)$ uniformly on $|t| \le 2T$. Hence for $W = U$ or $V$, $\langle x, W(t)y\rangle = -i f_W(s_0)\sin(s_0 t) + o(1)$ with $f_W(s_0) = 1 + o(1)$ and $Ts_0 \to \infty$. Restricting to $R_0, L_0$ and averaging $\sin^2(s_0 t)$ over $[0, T]$ gives
+\begin{equation}\label{eq:rect_lb}
+\frac{1}{T}\int_0^T \sum_{i\in R_0,\, j\in L_0} \|P_i W(t) P_j\|_\HS^2\,dt \ge \frac{1}{4},
+\end{equation}
+with all separations in $[0.2m, 0.6m] \subset J_h$. Tiling $N$ cells by $\lfloor N/(m+1)\rfloor$ disjoint segments (or summing over one segment by stationarity in infinite volume) proves the lower bounds in~\eqref{eq:shell_order} and~\eqref{eq:strip_moments}.
+
+For the matching coherent upper bound at $u = 0.2h$, partition $N$ cells into chunks of length $\in [\lfloor \lambda h^2\rfloor, 2\lfloor \lambda h^2\rfloor]$, cut a chunk completely on failure of~\eqref{eq:G_comp}, and otherwise cut each walk right before its displacement from the piece start reaches modulus $u/4$. On every surviving piece,~\eqref{eq:G_comp} bounds the open inverse strictly below $e^u$, so $\|H_{\mathrm{cut}} z\| > e^{-u}\|z\|$. By orthogonality of increments of $Z_i = \sum_{j=1}^i X_j$ across stopped intervals, the sum of squared increments has mean $mv$, bounding the expected number of cuts per chunk by $O((mv + \mu^2 m^2)/u^2) = O(1)$. Each cut changes rank by at most $2d$, proving
+\begin{equation}\label{eq:low_count}
+\E\#\{\text{eigenvalues of } H \text{ in } [-e^{-u}, e^{-u}]\} \le C N / h^2.
+\end{equation}
+Because the multiplier of $F$ has modulus $\le 2$ inside $[-e^{-u}, e^{-u}]$ and $\le 2e^{-0.3h}$ outside, $L_V(1; T) = \E\Tr(F^*F)/(2dN) \le C h^{-2}$ in finite volume; polynomial approximation of $e^{-itH}$ transfers~\eqref{eq:shell_order} to infinite volume without interchanging $N\to\infty$ and $T\to\infty$.
+
+\textbf{Step 4: Logarithmic growth of the first moment.} Let $D_R'$ multiply cell $j$ by $e^{ij/R}$ and set $A_R'(t) = \E\|[D_R', U(t)]\|_\HS^2/(2dN)$, which equals the instantaneous $L_U$ with weight $w_R(r) = 4\sin^2(r/(2R))$. Expanding the commutator of $U(t + t_0) U(t)^*$ gives $A_R'(t_0) \le 2A_R'(t + t_0) + 2A_R'(t)$; integrating in $t$ yields $A_R'(t_0) \le 8 L_U(w_R; T)$ for $0 \le t_0 \le T/2$. Taking dyadic horizons $h_j = 2^j h_0 \le h - \log 2$ and $R_j' = b h_j^2$,~\eqref{eq:shell_order} gives $R_j' L_U(w_{R_j'}; T) \ge c' > 0$ for each $j$. Since $\sum_j R_j' w_{R_j'}(r) \le \sum_j \min(4R_j', r^2/R_j') \le 7r$ (as $R_j'$ grows by factors of $4$), summing over $\Omega(\log h)$ scales proves $L_U(r; T) \ge c\log h$. In the infinite scalar chain at $\mu = 0$, one-site stationarity makes both launch parities identical, transferring the lower bounds to any fixed physical site.
+\end{proof}
+
+In particular, Theorem~\ref{thm:strip} refutes Eq.~(2.25) of Krapivsky and Luck~\cite{KL11} for i.i.d.\ random hopping chains at every $q \ge 1$: saturation for $1 \le q < 2$ would bound $L_U(r; T)$, while their $O(\log\log T)$ and $O((\log T)^{2q-4})$ predictions for $q = 2$ and $q > 2$ contradict~\eqref{eq:strip_moments}. Relative to Markovic and Schulz-Baldes~\cite[Theorem~1]{MSB26}, Theorem~\ref{thm:strip} provides the infinite-volume limit, the marginal $\log\log T$ growth, and the matching coherent shell upper order.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_strip_transport_and_moments.pdf}
+\caption{Coupled-strip shell transfer and unfiltered marginal growth (Theorems~\ref{thm:strip} and~\ref{thm:density}). (a)~Scaled coherent shell weight $h^2 L_V(\one_{J_h}; T)$ ($\lambda = 0.5$, $F = S_{T^{1/2}}$) remaining of order unity for both the scalar chain ($d=1, N=128$) and the genuinely coupled two-channel strip $A = 0.4\,\diag(4,1)O$ ($d=2, N=64$). (b)~Exact time-averaged first physical moment $M_1(T)$ versus $\log T$ on uniform log bonds $[-1.2, 1.2]$ ($N = 32, 64, 96$ cells at $\mu = 0$ versus detuned $\mu = -0.20$).}
+\label{fig:strip_moments}
+\end{figure}
+
+\section{Unfiltered scalar moments and ballistic strip obstruction}\label{sec:scalar}
+
+Let $M_q(T)$ denote the unfiltered time- and disorder-averaged $q$-th physical-site displacement moment (averaged over all $2N$ launches on an open chain, or at any fixed site on $\Z$), and define the piecewise scaling function
+\begin{equation}\label{eq:Bq_def}
+B_q(L) = \begin{cases} 1, & 0 < q < 1, \\ 1 + \log L, & q = 1, \\ L^{2q-2}, & q > 1. \end{cases}
+\end{equation}
+
+\begin{theorem}[Matching unfiltered bounds with bounded density]\label{thm:density}
+In the scalar model of Theorem~\ref{thm:strip} (alternating bonds $V$ and $e^\mu V$ with compact positive bounds $0 < b_- \le b_i \le b_+$), suppose the common base bond law $V$ has a bounded Lebesgue density. There exist $h_*, \mu_* > 0$ such that for $h = \log T \ge h_*$ and $|\mu| \le \mu_*$, on $\Z$ (with $1/0 = \infty$) and on an open chain of $2N$ sites ($|\mu| \le K/h$),
+\begin{equation}\label{eq:Mq_match}
+M_q(T) \asymp B_q\big(\min\{h, |\mu|^{-1}\}\big) \quad (\text{infinite}), \qquad
+M_q(T) \asymp B_q\big(\min\{h, \sqrt{N}\}\big) \quad (\text{open}),
+\end{equation}
+with upper bounds holding at every individual $t \in [0, T]$ after disorder averaging. Moreover, with $L_{\mathrm{eff}}$ denoting the argument of $B_q$ in~\eqref{eq:Mq_match}, for constants $A > 1$, $R_0, c_0 > 0$ and all $R_0 \le R \le c_0 L_{\mathrm{eff}}^2$, the time- and disorder-averaged probability of distance in $[R, AR]$ has exact order $1/R$.
+\end{theorem}
+
+\begin{proof}
+Work on a finite chain of $n = 2N$ sites with spectral projections $P_I$, and for a multiplier $f$ ($|f| \le 1$) supported on $I$, set $D_R(f) = n^{-1}\sum_{|j-i|\ge R} \E|f(H)_{ji}|^2$. Put $I_u = \{E : e^{-2u} < |E| \le e^{-u}\}$. We establish for large $u_0$, all $u \ge u_0$, and $R \ge 1$:
+\begin{equation}\label{eq:band_tails}
+D_R(f\one_{I_u}) \le C(u^{-2} + n^{-1}) e^{-cR/u^2}, \qquad
+D_R(f\one_{\{|E|>e^{-u_0}\}}) \le C e^{-cR}.
+\end{equation}
+
+\textbf{Step 1: Local spectral weight and drift.} Orient intervals into complete two-site cells so statistically larger bonds are internal (increments $X_i - \nu$, $\nu = |\mu|$). Splitting any interval $J$ ($|J| \le C u^2$) at $\pm u/4$ exits of the centered walk yields pieces with open inverse norm $\le C' u^2 e^{u/2}$ and boundary-coupling rank $\le 2$, so $\|L_{\mathrm{res}} P_{[-e^{-u}, e^{-u}]}\|_\HS^2 \le 3$ per piece. Thus $\sum_{i\in J}(P_{[-e^{-u}, e^{-u}]})_{ii} \le Z_J$ with $\E Z_J \le C'$ depending only on bonds in $J$, giving $n^{-1}\E\Tr P_{[-e^{-u}, e^{-u}]} \le C(u^{-2} + n^{-1})$. When $\nu u$ is large, stopping the drifted exponential $\exp(\pm c_1\nu S_i)$ on grid intervals of length $\lceil \nu^{-2}\rceil$ inside chunks of length $L_{\mathrm{ch}} = \lfloor \nu^{-2} e^{a\nu u}\rfloor$ ($a < \min(c_1/8, 1/8)$) bounds the rise probability below $1/2$, proving the drift gain $n^{-1}\E\Tr P_{[-e^{-u}, e^{-u}]} \le C(u^{-2} e^{-c\nu u} + n^{-1})$.
+
+\textbf{Step 2: Site averaging and descending-segment transmission.} For simple eigenvalues $E_\alpha$ and real normalized eigenvectors $\psi_\alpha$, set $Q_I(i,j) = \sum_{E_\alpha \in I} |\psi_\alpha(i)\psi_\alpha(j)|$. Rescaling the bonds incident to $i$ as $(b_i, b_{i-1}) = (w, wr)$ gives $dE_\alpha/dw = (2E_\alpha/w)|\psi_\alpha(i)|^2$ and at most one $w > 0$ per energy $E \neq 0$; for $|\psi_\alpha(j)| \le |\psi_\alpha(i)|$, changing variables gives for any exterior event $\calA$ and $0 < s < 1$,
+\begin{equation}\label{eq:site_avg}
+\E\Big[\one_{\calA}\sum_{E_\alpha\in I,\, |\psi_\alpha(j)|\le |\psi_\alpha(i)|} |\psi_\alpha(i)\psi_\alpha(j)|\Big]
+\le C\int_I \E\big[\one_{\calA}|G^+(E)_{j, i+1}|^s\big]\frac{dE}{|E|},
+\end{equation}
+where $G^+(E) = (H_{[i+1,n]} - E)^{-1}$. Similarly, rescaling at any two nonadjacent sites $(p,q)$ reduces the $2\times 2$ Schur complement to a fixed symmetric matrix minus $E\,\diag(z_p, z_q)$ ($z = w^{-2}$), whose inverse $s$-power integrates over the common shift $z_p$ to $\le C_s |E|^{-s}$.
+
+Declare a candidate segment of $m = J_0\lfloor u^2/J_0\rfloor$ complete cells successful if its centered walk stays within $0.01u$ of $-20u k/m$ (probability $\ge p > 0$ by Step~2 of Theorem~\ref{thm:strip}). Weighting cell $k$ by $e^{20uk/m}$ gives $\|W(H_{\mathrm{seg}} - E)^{-1} W^{-1}\| \le 2e^{0.05u}$ on $|E| \le e^{-u}$, so eliminating a successful segment induces an effective coupling $|\tau_a| \le e^{-19u}$ between its exterior neighbors. Between $i$ and $j$, for a pattern $\calA$ with $k \ge 1$ successful disjoint spaced candidates, rescaling at $i+1, j$, and both immediate neighbors of each successful candidate factorizes $|G_0(i+1,j)| = (\prod_{a=1}^k |\tau_a|)\prod_{a=0}^k |G_a(r_a, l_{a+1})|$; integrating successively over the $k+1$ disjoint scale pairs at $s = 1/2$ yields $\E[\one_{\calA} Q_{I_u}(i,j)] \le C\Prob(\calA) e^{-cuk}$. Grouping distances into dyadic shells $[D, 2D)$ ($D = 2^b R$), fitting $M \ge cD/u^2$ candidates, and bounding the zero-success event by $Z_J$ proves the low-band bound in~\eqref{eq:band_tails}.
+
+\textbf{Step 3: Compact energies and summation.} On $e^{-u_0} \le |E| \le 2b_+$, the backward transfer matrices $B(b) = \left(\begin{smallmatrix} 0 & 1/b \\ -b & E/b \end{smallmatrix}\right)$ induce angle maps on $\R P^1$ with derivative $\|B(b)v\|^{-2}$. Within three steps, at least one angle is bounded away from both axes, yielding a bounded projective density $p \le M$. Using $J(p) = \int p\log p$, the identity $2\E\log\|B(b)v\| = J(\bar{p}) - J(p) + \E_b J(p_b) - J(\bar{p})$ and nonconstancy of $B(b)^{-1}B(b') = \diag(b'/b, b/b')$ yield positive Lyapunov growth $\E\log\|Y_m v\| \ge cm - C$, hence $\E\|Y_m v\|^{-s} \le C e^{-cm}$ for small $s > 0$. By Cramer's rule and the tridiagonal transfer recurrence, $G^+(E)_{j,i+1}$ has modulus equal to the inverse of an affine function of the endpoint bond $b_j$ multiplied by the forward transfer norm $\|Y_{j-i-1}v_R\|$ of the Dirichlet vector $v_R$; integrating over the bounded density of $b_j$ (fractional moment $0 < s < 1$) gives $\E|G^+(E)_{j,i+1}|^s \le C_s \E\|Y_{j-i-1}v_R\|^{-s} \le C e^{-c|j-i|}$, so applying~\eqref{eq:site_avg} proves the compact bound in~\eqref{eq:band_tails}.
+
+Finally, decomposing $U(t) - I$ over the compact region, dyadic bands $I_u$ ($u < \sqrt{n}$), and the core $|E| \le e^{-\sqrt{n}}$ (multiplier bound $a_u = \min(2, e^{h-u})$) yields $D_R(U(t))^{1/2} \le C e^{-cR} + C\sum_{u < \sqrt{n}} (a_u/u) e^{-cR/u^2} + C n^{-1/2}\min(2, e^{h-\sqrt{n}})$ (with extra factor $e^{-c\nu u}$ in infinite volume from the geometric mean with the drift gain). For every fixed integer $m \ge 1$, summing these geometric tails gives $D_R(U(t)) \le C_m R^{-1}\min(1, (L_{\mathrm{eff}}^2/R)^{2m})$, which integrates over $R$ to the upper bounds in~\eqref{eq:Mq_match}. For the matching lower bounds at any $R \in [R_0, c_0 L_{\mathrm{eff}}^2]$, applying Theorem~\ref{thm:strip} at horizon $T_R = \exp(\sqrt{R/\lambda}) \le T/2$ gives $L_U(w_R; T_R) \ge c'/R$; integrating Step~4's commutator inequality $A_R'(t_0) \le 8 L_U(w_R; T)$ over $t_0 \in [0, T_R]$ transfers this to $L_U(w_R; T) \ge c''/R$. Subtracting short distances ($< R_1$, using $w_R(r) \le r^2/R^2$) and far distances ($> AR_1$, bounded by $C/(AR_1)$ via $D_r \le C/r$ with $A$ large) proves the lower bound of order $1/R$ on the annulus $[R, AR]$ and, upon summing dyadic annuli up to $c_0 L_{\mathrm{eff}}^2$, the matching lower bounds in~\eqref{eq:Mq_match}.
+\end{proof}
+
+\begin{proposition}[Ballistic obstruction in general strips]\label{prop:ballistic}
+The general $d=2$ strip hypotheses~\eqref{eq:model_H}--\eqref{eq:qr_hyp} do not admit any sublinear unfiltered upper bound: taking $D_j = I$ and $A_j = \diag(e^{X_j}, a_0)$ with $X_j$ bounded, centered, nonconstant and $0 < a_0 < 1$ satisfies~\eqref{eq:qr_hyp} at $\mu = 0$, yet the instantaneous first cell moment obeys $m_1(t) \ge c t$ for all $t \ge 1$.
+\end{proposition}
+
+\begin{proof}
+In the decoupled second channel, Bloch energies $\pm\omega(k)$ with $\omega(k) = |1 - a_0 e^{-ik}| > 0$ give instantaneous second moment $\frac{1}{2}\int_{-\pi}^{\pi} \|\partial_k e^{-itH(k)}\|_\HS^2\frac{dk}{2\pi} \ge t^2\int_{-\pi}^{\pi} |\omega'(k)|^2\frac{dk}{2\pi} = c_2 t^2 > 0$, since eigenprojection derivatives have zero diagonal. Two derivatives bound the fourth moment by $C(1+t)^4$. By Cauchy--Schwarz, $m_2^2 \le m_1 m_3$ and $m_3^2 \le m_2 m_4$, whence $m_1(t) \ge m_2(t)^{3/2}/\sqrt{m_4(t)} \ge c t$ for $t \ge 1$.
+\end{proof}
+
+\section{Removing the density hypothesis: atomic and binary disorder}\label{sec:nodensity}
+
+For binary bonds, the two-site chain already has atomic eigenvalues with nonvanishing mass inside shrinking energy intervals, obstructing the direct site-averaging integral~\eqref{eq:site_avg}. We bypass spectral averaging completely by proving fixed-energy projective dispersion and bounding the expected number of exceptional energy intervals of truncated transfer polynomials.
+
+\begin{theorem}[Unfiltered transport for arbitrary compact bond laws]\label{thm:binary}
+All conclusions of Theorem~\ref{thm:density} hold for every nonconstant i.i.d.\ base bond law supported on a compact subset of $(0,\infty)$, including arbitrary binary laws with positive weights. In the low band $I_u$, the finite-volume tail~\eqref{eq:band_tails} sharpens for $R \ge C_2 u^2$ to
+\begin{equation}\label{eq:binary_tail}
+D_R(f\one_{I_u}) \le C(u^{-2} + n^{-1})\exp\!\big[-c(1 + |\mu|u)R/u^2\big],
+\end{equation}
+uniformly over measurable realization-dependent multipliers $|f| \le 1$.
+\end{theorem}
+
+\begin{proof}
+We replace the spectral-averaging arguments of Theorem~\ref{thm:density} with fixed-energy projective dispersion, exponential moment bounds for prefix norms, and truncated characteristic-polynomial exceptional sets. In the closed low band $e^{-2u} \le |E| \le e^{-u}$ put $w = u$, $d_0 = u^2/(1 + \nu u)$ ($\nu = |\mu| \le 1$), and in the compact band $e^{-u_0} \le |E| \le 2b_+$ put $w = d_0 = 1$. Let $Y_m$ denote an ordered product of $m$ consecutive independent transfer steps $B(b)$ (or $B(b)^{-1}$ in reverse order), with either starting parity; each step and its inverse have operator norm at most $K_1 > 1$, so each projective action on $\R P^1$ is bi-Lipschitz with constant $K_1^2$.
+
+\textbf{Step 1: Projective angular dispersion on a finite prefix.} We first show that for every $\delta > 0$ there exist a fixed length $l$ and $\eta > 0$ such that for every input line, every target line in $\R P^1$, and every $0 < |E| \le 2b_+$, the probability that the output line after $l$ steps lies within acute angle $\eta |E|$ of the target line is at most $\delta$. Because the base bond law is nonconstant, pick two disjoint closed positive support intervals of positive mass separated by a positive gap, and at each step offer one value from each interval (multiplied by the parity factor). We claim that for every integer $M \ge 2$, after $m_0 = 3M$ inverse steps from any target line, at least $M$ of the $2^{m_0}$ branches are pairwise separated by at least $c_M |E|$, uniformly in the offered values and in $E$. Indeed, if the best separation divided by $|E|$ tended to zero along a subsequence, pass to a common subsequence at every depth $0 \le d \le m_0$ along which all pairwise angular distances divided by $|E|$ converge in $[0, \infty]$, and identify two branches at depth $d$ when their limiting ratio is zero. Bi-Lipschitzness makes both inverse maps injective on equivalence classes, so class counts are nondecreasing. Whenever the count stays equal from depth $d$ to $d+1$, the two maps send the old classes onto the same new classes, so $B(b)^{-1}B(b') = \diag(b'/b, b/b')$ permutes the old classes (for forward steps $B(b), B(b')$) or the new classes (for inverse steps $B(b)^{-1}, B(b')^{-1}$) up to $o(|E|)$. A fixed power at most $(2^{m_0})!$ then fixes every such class up to $o(|E|)$; because the diagonal ratios are bounded away from $1$, for any unit representative $(x,y)$ the determinant bounds the sine of the angle to its image below by $c|xy|$, forcing every class at that depth to lie within $o(|E|)$ of a coordinate axis. Three consecutive equal-count steps would produce three consecutive depths of axial classes up to $o(|E|)$, which is impossible: $B(b)$ maps horizontal $\to$ vertical $\to (1, E)$ and $B(b)^{-1} = \left(\begin{smallmatrix} E/b & -1/b \\ b & 0 \end{smallmatrix}\right)$ maps vertical $\to$ horizontal $\to (E, b^2)$, and both nonaxial images stay at angle $\ge c|E|$ from both axes across $0 < |E| \le 2b_+$. Thus the class count increases at least once every three steps, giving at least $M$ separated classes at depth $m_0$, a contradiction.
+
+Now represent each independent draw as a mixture: with probability $p > 0$ (at most twice the smaller interval mass, $p < 1$) draw one bond from each interval and choose by a fair coin; otherwise draw from the residual law. Across a group of $m_0$ steps, all $m_0$ offers occur with probability $p^{m_0}$, and conditional on the offered pairs the $2^{m_0}$ words are equiprobable. For any output ball of radius $r|E|$, its preimages lie in balls of radius $K r|E|$ ($K = K_1^{2m_0}$), and for $2Kr < c_M$ at least $M$ preimages are pairwise disjoint, so their incoming probabilities sum to at most $1$. Denoting the maximal probability of radius-$r|E|$ balls by $a(r)$, we obtain $a_{\mathrm{new}}(r) \le (1 - \rho)a(Kr) + \rho/M$ with $\rho = p^{m_0} M 2^{-m_0}$. Taking $1/M < \delta/2$, then $j$ with $(1-\rho)^j < \delta/2$, and $\eta$ with $2K^j\eta < c_M$, iterating $j$ groups proves angular dispersion at $l = j m_0$.
+
+\textbf{Step 2: Prefix exponential moment, block attainment, and large-deviation growth.} First we construct a simultaneous random bound $V_m$ on the log-norms of all prefix products throughout the band with
+\begin{equation}\label{eq:Vm_exp}
+\E\exp(s_0 V_m / w) \le \exp\big[C(1 + m/d_0)\big].
+\end{equation}
+In the compact band set $V_m = m\log K_1$. In the low band, paired steps at $E=0$ are signed diagonal matrices whose log moduli have independent increments of mean $\pm\nu$ and bounded centered parts. Group consecutive pairs into deterministic blocks of at most $\lfloor\epsilon d_0\rfloor$ pairs ($\epsilon$ small) and inside each block restart the centered sum whenever its modulus reaches $u/32$. By the stopped-square inequality and restart independence, $\ge a$ exits in a block have probability $\le 2^{-a}$. On each stopped or unfinished piece, every zero-energy prefix $P_i$ and its inverse satisfy $\|P_i\|, \|P_i^{-1}\| \le e^{u/8}$ (since $\epsilon d_0\nu \le \epsilon u$). Passing to nonzero energy in moving coordinates $P_i^{-1}$ introduces factors $I + P_i^{-1}\Delta_i P_{i-1}$ with $\|\Delta_i\| \le C e^{-u}$, multiplying the norm by at most $\exp(C u^2 e^{-3u/4})$. Thus $C' u$ times one plus the total number of pieces bounds every prefix log-norm, and multiplying geometric block moments yields~\eqref{eq:Vm_exp} for small $s_0 > 0$. Applying the same bounded-group cut count on $|J| \le C_3 u^2$ also gives $\E Z_J^2 \le C$ for the local spectral-weight bound of Theorem~\ref{thm:density}.
+
+Next, for any large fixed $A$, a block of length at most $C_A d_0$ attains log-norm $\ge 2Aw$ with uniform probability $p_A > 0$. In the low band, take $2m$ steps with $m = J\lfloor 10 A d_0 / J\rfloor$ ($J$ large): along the $+\nu$ diagonal, requiring the centered walk to stay within $0.01u$ of $4Au\,i/m$ (when $\nu u \le 1$) or of $0$ (when $\nu u > 1$, where $m\nu \ge 5Au - J$) holds with uniform positive probability by the tilt and maximal estimates of Step~2 of Theorem~\ref{thm:strip}, giving total zero-energy rise $\ge 3Au$ and maximal directed fall $\le 0.02u$; normalizing paired factors by their signed first zero-energy diagonal makes every contiguous zero-energy product have norm $\le e^{0.04u}$ and every nonzero-energy perturbation have total series norm $\le e^{0.04u}[(1+Ce^{-0.96u})^m - 1] = o(1)$, preserving the $1 + o(1)$ first entry. In the compact band, the semigroup generated by even words on two distinct support values is unbounded (otherwise a convergent subsequence of positive powers would place inverses in the closure, hence the dilation $B(b)^{-1}B(b')$ or a conjugate, contradiction); continuity and a finite compact cover give uniform length and positive probability for norm $> e^{2A}$.
+
+To convert attainment into deterministic-time growth for any unit vector $v$, fix $\delta = 1/16$ in Step~1. Inserting an independent dispersion prefix $D$ of length $l$ between $v$ and any fixed determinant-one matrix $S$ avoids the least expanding singular line of $S$ outside probability $\delta$, giving $\log\|SDv\| \ge \log\|S\| - C_4 w$ (since $\|Dv\| \ge K_1^{-l}$ and $-\log|E| \le \max(2u, u_0) \le C_w w$) and $\ge -\log\|S\| - l\log K_1$ always. Splitting into independent trials shows the first hit $\tau$ of log-norm $Aw$ occurs by a deterministic $m_1 \le C'_A d_0$ with probability $\ge 3/4$ (while all prefixes stay $< e^{Aw}$, every quotient subproduct stays $< e^{2Aw}$). Set $m_2 = m_1 + l$; conditional on $\tau \le m_1$ and prefix $P$ ($a = \log\|P\|$), taking the next $l$ steps as $D$ and the remainder as $S$ ($b = \log\|S\|$) gives $\log\|SDP\| \ge a + b - C_4 w$ on success and $\ge |a - b| - l\log K_1$ always, hence conditional expectation $\ge (1 - 2\delta)a - C_5 w$, and overall $\E\log\|Y_{m_2}\| \ge \frac{3}{4}[(1-2\delta)A - C_5]w$. Prepending one more independent dispersion prefix of length $l$ and choosing $A$ large gives $\E\log\|Y_{m_3} v\| \ge w$ at $m_3 = m_2 + l \le C''_A d_0$ for every unit vector $v$. By~\eqref{eq:Vm_exp}, $(\log\|Y_{m_3}v\|)/w$ has a uniformly bounded exponential moment, so Taylor expansion $|e^x - 1 - x| \le \frac{1}{2}x^2 e^{|x|}$ gives $\E\|Y_{m_3} v\|^{-s/w} \le 1 - s/2$ for small fixed $s > 0$. Iterating over full blocks by conditioning on incoming directions and using~\eqref{eq:Vm_exp} on the remainder proves, for every fixed real energy and unit vector $v$,
+\begin{equation}\label{eq:ld_growth}
+\Prob\big\{\|Y_m v\| < \exp(c w m / d_0)\big\} \le C \exp(-c m / d_0).
+\end{equation}
+
+\textbf{Step 3: Two-arm local tests and truncated exceptional energy sets.} Number sites $1,\ldots,n$ and set $z_i = (\psi_{i+1}, b_i\psi_i)^t$ ($z_0 = (\psi_1, 0)^t$, $z_n = (0, \psi_n)^t$, $b_n = 1$), so $z_{i-1} = B(b_i)z_i$. Partition sites into consecutive blocks of size $s_1 = \lceil u^2\rceil$ (low band) or $1$ (compact band). For two blocks with initial sites separated by $D \ge C_6 s_1$, put $m = \lfloor D/4\rfloor$, $k = m/d_0$, and let $P$ (from $z_{i-m}$ to $z_i$) and $Q$ (from $z_i$ to $z_{i+m}$) be the two independent transfer arms around a block's initial site $i$. Writing $|\cdot|_F$ for the Frobenius norm, applying~\eqref{eq:ld_growth} to $Q$ on a longest column of $P$ and to $P^{-1}$ on a longest column of $Q^{-1}$ (using $|(QP)^{-1}|_F = |QP|_F$ for determinant-one $2\times 2$ matrices) shows that outside probability $C e^{-ck}$,
+\begin{equation}\label{eq:two_arm_test}
+|QP|_F \ge e^{4\gamma kw}|P|_F, \qquad |QP|_F \ge e^{4\gamma kw}|Q|_F,
+\end{equation}
+with Dirichlet one-arm variants $\|QPe_1\| \ge e^{4\gamma kw}\|Pe_1\|$ or $\|P^{-1}Q^{-1}e_2\| \ge e^{4\gamma kw}\|Q^{-1}e_2\|$ when $i$ lies within $m$ of $0$ or $n$. Whenever~\eqref{eq:two_arm_test} holds even with $4\gamma$ relaxed to $2\gamma$, expanding $z_{\mathrm{left}}$ in right singular vectors of $QP$ (larger singular value $\sigma \ge |QP|_F/\sqrt{2}$, shrinking direction mapped by $P$ with norm $\le \|Q^{-1}\|/\sigma$) yields the deterministic bound
+\begin{equation}\label{eq:det_decay}
+\|z_i\| \le C e^{-2\gamma kw}(\|z_{\mathrm{left}}\| + \|z_{\mathrm{right}}\|).
+\end{equation}
+By~\eqref{eq:Vm_exp}, outside probability $C e^{-ck}$ all prefix norms across the block $J$ stay below $e^{\gamma kw}$ simultaneously in energy, extending~\eqref{eq:det_decay} to $\|\psi|_J\|^2 \le C s_1 e^{-2\gamma kw}(\|z_{\mathrm{left}}\|^2 + \|z_{\mathrm{right}}\|^2)$.
+
+To evaluate~\eqref{eq:det_decay} at random eigenvalues, note by expansion at the first site that with $p_{a:b} = \det(E - H_{[a,b]})$,
+\[
+\Big(\prod_{j=a}^b b_j\Big) B(b_a)\cdots B(b_b)
+= \begin{pmatrix} -b_b^2 p_{a+1:b-1} & p_{a+1:b} \\ -b_b^2 p_{a:b-1} & p_{a:b} \end{pmatrix}.
+\]
+In the low band, replace every root factor $(E - \lambda)$ with $|\lambda| > e^{-u/2}$ by $-\lambda$: each entry and Frobenius norm changes by at most $\exp(\pm C m e^{-u/2}) < e^{\gamma kw/4}$ (for $u_0$ large), while the local spectral-weight bound of Step~1 of Theorem~\ref{thm:density} on the isolated subintervals bounds the expected sum of retained polynomial degrees by $C(1 + m/u^2) \le C(1+k)$ (in the compact band retain all factors, deterministic degree $O(m)$). Declare a band energy exceptional for a box if any substituted comparison drops below $e^{3\gamma kw}$. Outside this closed box-measurable set, the relaxed tests and~\eqref{eq:det_decay} hold; every fixed band energy belongs with probability $\le C e^{-ck}$; and squaring produces finitely many real polynomial inequalities whose expected total number of interval endpoints (including isolated points) is $O(1+k)$. Two disjoint boxes have intersecting exceptional sets only if some endpoint of one falls into the other, which by independence and conditioning on each box in turn has probability at most $C(1+k)e^{-ck} \le C' e^{-c'k}$.
+
+Outside the intersection and prefix exceptions, assign each band eigenvector to a block where it passes the relaxed tests; orthonormality at the two arm endpoints ($\sum_\psi \|z_\ell\|^2 \le 1 + \max(1, b_+^2)$) bounds the squared Hilbert--Schmidt norm of the multiplier block between the two intervals by $C s_1 e^{-2\gamma kw} \le C e^{-ck}$ (applying the same bound to the adjoint for the other assignment). On the exceptional event, the block norm is bounded by $Z_J$ (or $1$ in the compact band), whose expectation against the exception indicator is at most $(\E Z_J^2)^{1/2} C' e^{-c'k/2} \le C'' e^{-c''k}$ by Cauchy--Schwarz. Summing target separations $D \ge R - s_1$ in steps of $s_1 \ge d_0$ and averaging over source blocks yields~\eqref{eq:binary_tail} and the compact bound. The remainder of Theorem~\ref{thm:density} is density-free and completes the proof.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_binary_tails_and_ballistic.pdf}
+\caption{Density-free binary transport and ballistic strip obstruction (Theorem~\ref{thm:binary} and Proposition~\ref{prop:ballistic}). (a)~Band-filtered squared tail $u^2 D_R(e^{-itE}\one_{I_u})$ at $R = u^2$, $t = e^{2u}$ for equiprobable binary bonds $\{0.5, 2\}$ ($N = 64, 128, 256$ cells, exact upper-bidiagonal QR SVD). (b)~Instantaneous first cell moment $m_1(t)$ comparing the diagonal two-channel model $A = \diag(e^X, 0.5)$ (linear ballistic growth) against the genuinely coupled strip $A = 0.4\,\diag(4,1)O$ ($N=48$).}
+\label{fig:binary_ballistic}
+\end{figure}
+
+\section{Quenched single-sample localization contrast}\label{sec:quenched}
+
+Despite the diverging annealed moments of Theorems~\ref{thm:strip}--\ref{thm:binary}, individual infinite realizations remain sharply localized around any fixed launch uniformly in time.
+
+\begin{theorem}[Quenched shell exponent and uniform moment boundedness]\label{thm:quenched}
+At $\mu = 0$ under Theorem~\ref{thm:binary}, define the time-supremum shell amplitude $A_R(i) = \sup_{t \ge 0}\max_{R \le |j-i| \le 2R} |U(t)_{ji}|$. Almost surely, simultaneously for every launch site $i$ and every $\epsilon > 0$, for all sufficiently large integers $R$,
+\begin{equation}\label{eq:quenched_AR}
+e^{-C\sqrt{R\log\log R}} \le A_R(i) \le \exp\!\left[-\frac{\sqrt{R}}{(\log R)^{1/2+\epsilon}}\right].
+\end{equation}
+In particular, almost surely for every launch $i$ and every $q > 0$,
+\begin{equation}\label{eq:quenched_moments}
+\lim_{R\to\infty} \frac{\log(-\log A_R(i))}{\log R} = \frac{1}{2}, \qquad
+\sum_j |j - i|^q \sup_{t \ge 0} |U(t)_{ji}|^2 < \infty.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\textbf{Upper bound.} Fix $i = 0$ by stationarity, take dyadic radii $r = 2^a$, and work on the enlarged annulus $r \le |j| \le 4r$ inside arbitrary finite open restrictions $H_b$ large enough to contain every tested arm. Let $U_*$ be the largest dyadic parameter $2^b u_0 \le \sqrt{r/(D\log\log r)}$ with $D$ large. On the compact band and every low band $u < U_*$, tile the infinite lattice into blocks of size $s_1$ (one starting at $0$) and pair the source block with each of the $O(r/s_1)$ target blocks meeting the annulus (all separations lie in $[r/2, 5r]$). Before averaging in Step~3 of Theorem~\ref{thm:binary}, each pair fails with probability $\le C e^{-cr/s_1}$, and on success gives $\sup_{j \in \text{target}} |f(H_b)_{j0}| \le C\sqrt{s_1} e^{-cwr/s_1}$ simultaneously across all multipliers $|f| \le 1$ supported on that band and all sufficiently large restrictions $H_b$. Because $r/u^2$ quadruples on halving $u$, the union of failure probabilities across bands is at most $C e^{-c' r/U_*^2}$, summable over $a$ for $D$ large, while the summed band amplitudes are at most a polynomial in $r$ times $e^{-cr/U_*}$.
+
+For the central core $|E| \le e^{-U_*}$, define the independent outward even-site log walks $S_m = \sum_{k=0}^{m-1}\log(b_{2k}/b_{2k+1})$ (right) and its reflection $\sum_{k=0}^{m-1}\log(b_{-2k-1}/b_{-2k-2})$ (left), each with centered i.i.d.\ steps of variance $v > 0$ and bound $|X| \le B_0$. Set $F_{\mathrm{q}} = U_*/(\log r)^{1/2+\epsilon/2}$ and stop each walk at first exit from $(-U_*/4, F_{\mathrm{q}})$ or at horizon $m_0 = \lceil U_*^4\rceil$. Because the truncated stopped walk $\sigma$ satisfies $\E S_\sigma = 0$ and $\E S_\sigma^2 = v\E\sigma$ with $|S_\sigma| \le U_* + B_0$, we obtain $\Prob(\sigma = m_0) \le C/U_*^2$ and $\Prob(S_\sigma \le -U_*/4) \le C(F_{\mathrm{q}} + B_0)/U_*$. By independence of the two arms, the probability that neither arm exits upward at $F_{\mathrm{q}}$ within $m_0$ steps is $O((\log r)^{-1-\epsilon})$, summable over $a$. On a successful side (say the right, at step $m \le m_0$), every unit vector $z$ in the spectral range $|E| \le e^{-U_*}$ of $H_b$ obeys $\|H_b z\| \le e^{-U_*}$; solving each odd-site equation $b_{2k} z_{2k} + b_{2k+1} z_{2k+2} = (H_b z)_{2k+1}$, multiplying by $(-1)^{k+1} e^{-S_{k+1}}$, and telescoping yields
+\begin{equation}\label{eq:core_tele}
+|z_0| \le e^{-S_m}|z_{2m}| + \sum_{k=0}^{m-1} e^{-S_{k+1}} |(H_b z)_{2k+1}|/b_{2k+1}
+\le e^{-F_{\mathrm{q}}} + C\lceil U_*^4\rceil e^{-3U_*/4}.
+\end{equation}
+Taking the supremum over unit vectors bounds the norm of the launch projection onto $|E| \le e^{-U_*}$, hence every matrix element of its propagator uniformly in $t$ and $H_b$. By Borel--Cantelli, all band and core events succeed for all large $a$. Sending $H_b \to H$ entrywise at each fixed $t$ by finite-range polynomial approximation of $e^{-itH}$ and covering every $R \in [r, 2r)$ by the enlarged annulus gives the upper bound in~\eqref{eq:quenched_AR}.
+
+\textbf{Lower bound.} Fix $i = 0$ and set $L_{\mathrm{q}} = C_7\sqrt{r\log\log r}$. For either sign of the centered paired step $X$, $\log\E e^{tX} \le C t^2$ for small $t$; stopping the normalized exponential martingale at first upward crossing of $L_{\mathrm{q}}/2$ with $t \asymp L_{\mathrm{q}}/r$ bounds the probability of exceeding $L_{\mathrm{q}}/2$ within $4r + 4$ steps by $e^{-c C_7^2 \log\log r}$, summable over $a$ for $C_7$ large. Thus almost surely for all large $r = 2^a$, all zero-energy outward prefix norms and inverses up to $4r + 4$ steps on both arms are at most $e^{L_{\mathrm{q}}}$. Setting $\eta = e^{-4L_{\mathrm{q}}}$, the damped launch
+\begin{equation}\label{eq:damped_xi}
+\xi(\eta) = \eta\int_0^\infty e^{-\eta t} U(t)\delta_0\,dt
+\end{equation}
+satisfies $\|\xi\| \le 1$ and $(H - i\eta)\xi = -i\eta\delta_0$ (by integration by parts), so $b_{-1}|\xi_{-1}| + b_0|\xi_1| + \eta|\xi_0| \ge \eta$ and at least one of $z_0 = (\xi_1, b_0\xi_0)^t$ or $z_{-1} = (\xi_0, b_{-1}\xi_{-1})^t$ has norm $\ge c\eta$. Propagating outward on that homogeneous side at energy $i\eta$ in zero-energy prefix coordinates multiplies inverse step norms by at most $1 + 2C\eta e^{2L_{\mathrm{q}}}$, whose product over $4r + 4$ steps is at most $2$. Hence no initial norm shrinks by more than $2e^{L_{\mathrm{q}}}$, forcing at least one entry in $[R, 2R]$ ($R \in [r, 2r)$) to satisfy $|\xi_j| \ge c' e^{-5L_{\mathrm{q}}}$. Because~\eqref{eq:damped_xi} is a probability average over $t \ge 0$, $A_R(0) \ge c' e^{-5L_{\mathrm{q}}}$. Intersecting over $i \in \Z$ and rational $\epsilon > 0$, and summing~\eqref{eq:quenched_AR} over dyadic shells (each of size $\le 4R+2$), proves~\eqref{eq:quenched_AR}--\eqref{eq:quenched_moments}.
+\end{proof}
+
+\section{Rare-sample moment tails and sharp attenuation envelopes}\label{sec:envelopes}
+
+We now identify the exact rare-sample probabilities governing the contrast between Theorem~\ref{thm:binary} and Theorem~\ref{thm:quenched}. Set $B_R = \sup_{t \ge 0}(\sum_{R \le |j-i| \le 4R} |U(t)_{ji}|^2)^{1/2}$ and $Y_q = \sup_{t \ge 0}\sum_j |j-i|^q |U(t)_{ji}|^2$.
+
+\begin{theorem}[Rare large transfers, power-law moment tails, and lower envelope]\label{thm:rare}
+In the infinite critical i.i.d.\ scalar model of Theorem~\ref{thm:quenched}, there exist law-dependent constants $f_0, C_8$ such that for all large integers $R$ and $f_0 \le f \le \sqrt{R}$,
+\begin{equation}\label{eq:rare_prob}
+c f^2/R \le \Prob\Big\{\max_{0 \le t \le e^{C_8\sqrt{R}}}\max_{R \le j-i \le 2R} |U(t)_{ji}| \ge e^{-f}\Big\}
+\le \Prob\{B_R \ge e^{-f}\} \le C f^2/R.
+\end{equation}
+For every deterministic $f_a \in [f_0, 2^{a/2}]$, $\Prob(A_{2^a} \ge e^{-f_a}\text{ i.o.}) \in \{0, 1\}$ according as $\sum_a f_a^2 / 2^a$ converges or diverges, giving almost surely at every launch
+\begin{equation}\label{eq:lower_env}
+\liminf_{R\to\infty} \frac{\log((-\log A_R)/\sqrt{R})}{\log\log R} = -\frac{1}{2}.
+\end{equation}
+Moreover, for every $q > 0$,
+\begin{equation}\label{eq:Yq_tail}
+\Prob(Y_q > x) \asymp x^{-1/q} \quad (x \to \infty), \qquad
+\E Y_q^p < \infty \iff pq < 1 \quad (p > 0).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set $i = 0$ and write $S_j$ for the outward paired log walk on either arm with i.i.d.\ centered steps $X$ obeying $|X| \le b$ and $\E X^2 = v > 0$.
+
+\textbf{Step 1: Walk exit and occupation estimates.} For exit time $\tau$ of $S_j$ from $(-h, g)$ ($1 \le g \le h$), applying $\E S_{\tau\wedge n} = 0$, $\E S_{\tau\wedge n}^2 = v\E(\tau\wedge n)$, and $(S_{\tau\wedge n} + h + b)(g + b - S_{\tau\wedge n}) \ge 0$ gives $v\E\tau \le (g+b)(h+b)$ and lower exit probability $p_- \in [g/(g+h+b), (g+b)/(g+h+b)]$. Setting $g = d+1$, $h = \sqrt{n}$ yields $\Prob(\max_{0\le j\le n} S_j \le d) \le C(1+d)/\sqrt{n+1}$ ($d \ge 0$). Furthermore, from any pre-exit position $x$, the probability of eventually exiting below is at most $(g+b-x)/h$; conditioning at each deterministic $j$ and using $(g+b-x)e^{2(x-g)} \le C e^{x-g}$ together with $\E\sum_{j<\tau} e^{S_j-g} \le e^b/(\E e^X - 1)$ (from stopped conditional increments, as $\E e^X > 1$) yields
+\begin{equation}\label{eq:occ_exit}
+\E\Big[\one_{\{S_\tau \le -h\}}\sum_{j < \tau} e^{2(S_j - g)}\Big] \le \frac{C}{h}.
+\end{equation}
+For $m_n = \min_{0\le j\le n} S_j$, requiring $S_j - m_n \le d$ forces both independent reversed-left and forward-right maxima of $S_j - S_k$ to stay $\le d$, costing at most $C(1+d)^2/\sqrt{(1+j)(1+n-j)}$; summing over $j = 0,\ldots,n$ and $d = l+1$ with weights $e^{-l}$ gives
+\begin{equation}\label{eq:occ_min}
+\E\sum_{j=0}^n e^{m_n - S_j} \le C.
+\end{equation}
+
+\textbf{Step 2: Lower bound via forced transfer on the opposite sublattice.} Put $s = \sqrt{R}$ and $1 \le g \le \delta s$ ($\delta < 1/16$ small). Require each independent arm first to exit $(-\delta s, g)$ below within $\lfloor R/16\rfloor$ steps with $\sum_{j<\tau} e^{2S_j} \le K e^{2g}$: the lower exit probability is $\ge g/(3\delta s)$, timeout costs $\le C g\delta/s$, and by~\eqref{eq:occ_exit} the weight failure costs $\le C/(K\delta s)$, so fixing $\delta$ small and then $K$ large gives probability $\ge c g/s$ per arm. Conditional on both successful prefixes, guide the fresh remaining right steps up to $n = R$ within $\delta s/4$ of the polygonal path through $(\lfloor R/2\rfloor, -s/2) \to (\lfloor 3R/4\rfloor, -2s) \to (R, s)$, and the fresh left walk within $\delta s/4$ of the line to $(R, -3s)$; subdividing each linear segment into $J$ blocks with tilts $O_J(1/s)$ gives uniform positive conditional probability. Set $-D = \min_{0\le k\le R} S_k$ on the right (attained after $\lfloor R/2\rfloor$, with $(2-\delta/4)s \le D \le (2+\delta/4)s$ and $S_k \ge -0.6s$ for $k \le \lfloor R/2\rfloor$). By~\eqref{eq:occ_min} on the fresh right walk, we may additionally require $\sum_{k=\tau}^R e^{-D-S_k} \le K'$ with uniform positive conditional probability (choosing $K'$ large), defining an event $G_R(g)$ of probability $\ge c g^2/R$.
+
+On $G_R(g)$, work in the positive gauge for the damped launch $\xi = \xi(e^{-D})$ of~\eqref{eq:damped_xi}. Pairing $(I + iH/\eta)\xi = \delta_0$ ($\eta = e^{-D}$) with $\xi$ and with any finitely supported real trial vector $w$ having $w_0 = 1$ (using $\RePart\langle w, iHw\rangle = 0$ and Cauchy--Schwarz) gives
+\begin{equation}\label{eq:parseval_xi}
+\RePart \xi_0 = \|\xi\|^2 \ge \big(\|w\|^2 + e^{2D}\|Hw\|^2\big)^{-1}.
+\end{equation}
+Define $w_{2j} = (-1)^j e^{S_j}$ on even sites up to the first right minimum and up to step $R$ on the left (zero elsewhere). All interior odd equations cancel identically, leaving only two outward boundary residuals each $\le b_+ e^{-D}$, while $\|w\|^2 \le 2K e^{2g} + 2(R+1)e^{-\delta s}$, so~\eqref{eq:parseval_xi} yields $|\xi_0| \ge c_1 e^{-2g}$. Telescoping the homogeneous odd-site equations on the right as in~\eqref{eq:core_tele} gives $|\xi_0| \le e^{-S_R} + b_-^{-1}\sum_{k=1}^R e^{-D-S_k}|\xi_{2k-1}|$. The endpoint $e^{-S_R}$ and all terms with $2k-1 < R$ total at most $C(R+1)e^{-0.9s}$, whereas the remaining terms lie in $[R, 2R]$ with coefficient sum $\le K'/b_-$, forcing $\max_{R \le j \le 2R} |\xi_j| \ge c_2 e^{-2g}$ on $G_R(g)$. Choosing $g = \delta f$ with $c_2 e^{-2g} \ge 2e^{-f}$ and truncating the integral~\eqref{eq:damped_xi} at $t = e^{3s}$ (tail norm $\le \exp(-e^{3s-D}) < e^{-f}$) proves the lower bound in~\eqref{eq:rare_prob} with $C_8 = 3$.
+
+\textbf{Step 3: Upper bound retaining both exit probabilities.} Assume $f \le \alpha\sqrt{R}$ ($\alpha$ small; otherwise trivial) and work in finite boxes containing $[-6R, 6R]$. Let $U$ be the largest dyadic parameter $2^b u_0 \le \sqrt{R/K_0}$ ($K_0$ large); for $u < U$ put $k = R/u^2$ and $g_u = f + L_1 + 2\log k$ ($g_U = f + L_1$ for the central core $|E| \le e^{-U}$). Whenever $g_u \le u/32$, run independent searches on both arms up to $N_0 = \lfloor m/4\rfloor$ paired steps ($m = \lfloor R/8\rfloor$), stopping at exits from $(-u/16, g_u)$. By~\eqref{eq:core_tele}, an upper exit on either arm bounds the launch projection onto $|E| \le e^{-u}$ by $2e^{-g_u}$, while dual failure costs at most $C(g_u/u)^2$ (already giving $C f^2/R$ on the central core).
+
+For each noncentral band $u < U$ ($s_1 = \lceil u^2\rceil$), pair the source state $z_{-1}$ with the $O(k)$ target blocks covering $R \le |j| \le 4R$, using arms of length $m$. If $g_u > u/32$, the unconditioned tests of Step~3 of Theorem~\ref{thm:binary} fail with probability $\le C e^{-ck} \le C'(g_u/u)^2 e^{-ck/2}$. When $g_u \le u/32$, condition on dual search failure and the exposed prefixes (each using $\le m/2$ bonds): all remaining bonds in both source arms and all target boxes stay independent with their original laws. On each exposed prefix, $|S_j| \le u/16 + b$, so nonzero-energy prefix log-norms stay $\le Cu$. Crossing the exposed prefix and then $\ge m/2$ fresh bonds in~\eqref{eq:ld_growth} (for $K_0$ large enough to absorb $Cu$) preserves both fixed-energy Frobenius tests~\eqref{eq:two_arm_test} with conditional failure $\le C e^{-ck}$. For the expected retained polynomial degree in Step~3 of Theorem~\ref{thm:binary}, deleting a bounded number of interface bonds between exposed and fresh pieces changes rank by at most $2$ per cut; fresh pieces contribute $O(1+k)$ by~\eqref{eq:low_count}, while on each exposed piece the zero-energy directed inverse is bounded by $CR e^{3u/32 + 2b} < e^{u/2}$ (so exposed pieces contribute $O(1)$ eigenvalues in $[-e^{-u/2}, e^{-u/2}]$). Hence the endpoint-intersection test works conditionally, yielding band failure probability at most $C(g_u/u)^2 e^{-ck}$ outside which the band contributes $\le 2e^{-g_u}$ or $C\sqrt{k s_1}e^{-cku}$ to $B_R$. Summing $R^{-1}\sum_{u<U} k(f+L_1+2\log k)^2 e^{-ck} \le C f^2/R$ (plus $C e^{-cR}$ for the compact band) and passing finite boxes to $\Z$ proves the upper bound in~\eqref{eq:rare_prob}.
+
+\textbf{Step 4: Recurrence and moment tails.} For the zero--one criterion, the first Borel--Cantelli lemma proves the convergent half. When $\sum_a f_a^2/2^a = \infty$, discard indices with $f_a < 2^{a/4}$ (whose series is bounded by $\sum 2^{-a/2} < \infty$). On retained indices put $\pi_a = f_a^2/2^a$ and $G_a = G_{2^a}(\delta f_a)$ from Step~2. Fix any finite prefix of $M$ paired steps on each arm and condition on those bonds. Because the prefix height is bounded by $Mb = o(\delta f_a)$ as $a \to \infty$, the remaining vertical distances to $g = \delta f_a$ and $-\delta 2^{a/2}$ lie within factors of $2$ of their unshifted values, while the finite prefix weight $M e^{2Mb} = o(e^{2g})$ fits inside half the $K e^{2g}$ allowance. Allowing $\lfloor 2^a/32\rfloor$ fresh steps for the initial exit in Step~2 (and applying Step~1's maximum bound to the fresh steps on $[M, \lfloor 2^a/2\rfloor]$ for the upper bound) yields
+\begin{equation}\label{eq:prefix_cond}
+c \pi_a \le \Prob(G_a \mid \text{prefix}) \le C \pi_a
+\end{equation}
+for all sufficiently large retained $a$, with constants independent of $M$. Moreover, for retained $a < d$, on $G_a$ all walk heights through step $2^a$ have modulus at most $4\cdot 2^{a/2}$; conditioning on both arms through $2^a$, if $d \ge a+2$ then realizing $G_d$ forces both arms to stay below $\delta f_d$ for at least $2^d/4$ fresh steps, which by Step~1 has conditional probability at most $C(\delta f_d + 4\cdot 2^{a/2})^2/2^d \le C'(\pi_d + 2^{a-d})$ (holding for $d = a+1$ as well since $2^{a-d} = 1/2$ and probabilities are at most $1$). Still conditional on the finite prefix, the count $Z = \sum_{a \in I} \one_{G_a}$ on any finite interval $I$ of sufficiently late retained indices therefore satisfies $\E Z \ge c P$ and $\E Z^2 \le C(P^2 + P)$ with $P = \sum_{a \in I} \pi_a$ (summing $2^{a-d}$ over $d > a$). By the Paley--Zygmund inequality $(\E Z)^2 \le \Prob(Z > 0)\E Z^2$, every infinite tail has conditional probability at least a common $c' > 0$ of some success; intersecting decreasing tails gives $\Prob(G \mid \text{prefix}) \ge c'$ for $G = \{G_a\text{ i.o.}\}$. Consequently $\Prob(G \cap F) \ge c'\Prob(F)$ for every event $F$ depending on finitely many bonds. Because every event in the bond $\sigma$-field can be approximated in probability by finite-bond events, approximating $G^c$ gives $0 \ge c'\Prob(G^c)$, hence $\Prob(G) = 1$, proving the divergent half.
+
+For~\eqref{eq:lower_env}, the convergent choice $f_a = \sqrt{2^a}/(\log 2^a)^{1/2+\epsilon}$ (for every rational $\epsilon > 0$) yields $\liminf \ge -1/2$, while the divergent choice $f_a = \sqrt{2^a/a}$ ($\sum_a f_a^2/2^a = \sum_a 1/a = \infty$) yields $\liminf \le -1/2$. Finally, for~\eqref{eq:Yq_tail}, taking $R = \lceil(2x e^{2f_0})^{1/q}\rceil$ at $f = f_0$ in~\eqref{eq:rare_prob} gives $Y_q \ge R^q e^{-2f_0} > x$ with probability $\ge c/R \ge c' x^{-1/q}$. For the upper tail, set $r = \lfloor(x/2)^{1/q}\rfloor$ for large $x$. By unitarity, sites with $|j| < r$ contribute at most $r^q \le x/2$. Partitioning $\{|j| \ge r\}$ into dyadic shells $[2^l r, 2^{l+1}r)$ ($l \ge 0$) bounds the exterior contribution by $\sum_{l \ge 0} (2^{l+1}r)^q B_{2^l r}^2$. Choose $L_q \ge f_0$ large enough that $2^q e^{-2L_q}\sum_{l \ge 0} 2^{ql} e^{-2(q+1)l} < 1/2$: if $B_{2^l r} < e^{-L_q - (q+1)l}$ for every $l \ge 0$, then $Y_q \le x$. For all sufficiently large $x$, $f_l = L_q + (q+1)l \le \sqrt{2^l r}$ holds simultaneously for every $l \ge 0$, so~\eqref{eq:rare_prob} bounds the failure probability by $\sum_{l \ge 0} C(L_q + (q+1)l)^2/(2^l r) \le C_q'/r \le C_q'' x^{-1/q}$. Integrating against $p x^{p-1}$ proves~\eqref{eq:Yq_tail}.
+\end{proof}
+
+Let $\sigma = (\Var(\log b_1))^{1/2} > 0$ be the standard deviation of the single-bond log hopping (so the paired walk step $X = \log(b_{2k}/b_{2k+1})$ has variance $v = 2\sigma^2$).
+
+\begin{theorem}[Sharp moderate deviations and iterated-logarithm envelope]\label{thm:lil}
+Under Theorem~\ref{thm:rare}, let $h_R \to \infty$ satisfy $h_R/\sqrt{R} \to \infty$ and $h_R/R \to 0$. Then both $A_R$ and the damped shell maximum $C_R^{\mathrm{damp}} = \max_{R \le |j| \le 2R} |\xi_j(e^{-D_R})|$ (with $D_R \asymp \sqrt{R}$) satisfy
+\begin{equation}\label{eq:mod_dev}
+\lim_{R\to\infty} \frac{R}{h_R^2}\log\Prob\big(A_R \le e^{-h_R}\big)
+= \lim_{R\to\infty} \frac{R}{h_R^2}\log\Prob\big(C_R^{\mathrm{damp}} \le e^{-h_R}\big)
+= -\frac{1}{\sigma^2}.
+\end{equation}
+Consequently, almost surely simultaneously at every launch site $i$,
+\begin{equation}\label{eq:lil_upper}
+\limsup_{R\to\infty} \frac{-\log A_R(i)}{\sqrt{R\log\log R}} = \sigma.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix launch $0$. Since $C_R^{\mathrm{damp}} \le A_R \le B_R$ (and the time-truncated maximum through $e^{a\sqrt{R}}$ exceeds $C_R^{\mathrm{damp}}$ minus $\exp(-e^{a\sqrt{R}-D_R}) \ll e^{-h}$ at $D_R = a\sqrt{R}/2$), it suffices to prove the upper probability bound for $C_R^{\mathrm{damp}}$ and the lower probability bound for $B_R$.
+
+\textbf{Step 1: Upper probability bound via necessary excursions on both arms.} Let $R \le r \le N$ ($N/R$ bounded) and $D \in [a_1\sqrt{R}, a_2\sqrt{N}]$. Taking $w = \delta_0$ in~\eqref{eq:parseval_xi} yields $|\xi_0| \ge c\eta^2$ ($\eta = e^{-D}$), so both initial transfer states $z_0, z_{-1}$ have norm $\ge c'\eta^2$. Form the outward paired zero-energy log-diagonal walks on each arm (independent symmetric increments of variance $2\sigma^2$) through $\lfloor N/2\rfloor$ pairs, restarting each walk at $0$ whenever its modulus first reaches $d = a_1\sqrt{R}/4$ (final piece modulus in $[d, d+b]$). On every piece, moving to zero-energy prefix coordinates multiplies inverse norms at energy $i\eta$ by at most $\exp(CN e^{-a_1\sqrt{R} + 2(d+b)}) \le 2$, so each completed piece shrinks norms by at most $2 e^{d+b}$. After $k$ completed pieces through $\lfloor r/2\rfloor$ pairs on a side, $\|z_r\|$ (or $\|z_{-r-1}\|$) is at least $c'' \exp[-2D - k(d+b+\log 2) - d]$. Hence if $\max_{r \le |x| \le 2r} |\xi_x(e^{-D})| \le 2e^{-h}$ for any such $r, D$, each arm must complete at least
+\[
+k_* = \left\lfloor \frac{h - 2a_2\sqrt{N} - d - C}{d + b + \log 2}\right\rfloor
+\]
+pieces by $\lfloor N/2\rfloor$, with $k_* d / h \to 1$ and $k_* = O(h/\sqrt{R}) = o(h^2/R)$. Prescribing the $k_*$ exit signs in advance, multiplying each piece's increments by its prescribed sign gives a stopped sum $\ge k_* d$ when the signs match; dividing $e^{t(\text{signed sum})}$ by the one-step moment generating function raised to the elapsed length yields a mean-one martingale with denominator $\le \exp(N\sigma^2 t^2/2 + O(N t^3))$. Choosing $t = k_* d/(N\sigma^2)$ and summing over $2^{k_*}$ sign patterns bounds one arm's probability by $\exp[k_*\log 2 - (k_* d)^2/(2N\sigma^2) + O(h^3/N^2)]$. Independence of the two arms yields
+\begin{equation}\label{eq:mod_dev_upper}
+\Prob\Big(\exists r \in [R, N],\, D \in [a_1\sqrt{R}, a_2\sqrt{N}] : \max_{r \le |x| \le 2r}|\xi_x(e^{-D})| \le 2e^{-h}\Big)
+\le \exp\!\left[-\Big(\frac{1}{\sigma^2} + o(1)\Big)\frac{h^2}{N}\right].
+\end{equation}
+Setting $N = R$ proves the upper bound of~\eqref{eq:mod_dev}. For the upper half of~\eqref{eq:lil_upper}, set $R_j = \lfloor \rho^j\rfloor$, $N_j = \lfloor \rho^{j+1}\rfloor$, $h_j = d'\sqrt{R_j\log\log R_j}$ with $d' > \sigma$ and $\rho > 1$ chosen so $(d')^2 > \rho\sigma^2$; then~\eqref{eq:mod_dev_upper} is summable over $j$, and taking $d' \downarrow \sigma$ along rationals gives $\limsup (-\log A_R)/\sqrt{R\log\log R} \le \sigma$ a.s.
+
+\textbf{Step 2: Full-drift growth under alternating exponential tilt.} Put $\ell(t) = \log\E e^{t\log b_0}$ and tilt bonds $b_j$ ($-r_0 \le j < r_0$, $r_0 = Jm$, $m = 2\lfloor R/(2J)\rfloor$ for large fixed $J$) by densities $\exp(t_j\log b_j - \ell(t_j))$ with alternating $t_j = (-1)^j t$, producing outward paired mean drift $+\nu$ on the right arm and $-\nu$ on the first diagonal (hence $+\nu$ on the second diagonal, with identical operator norm) on the left arm, where $\nu = \ell'(t) - \ell'(-t) = 2\sigma^2 t + O(t^2) > 0$. Because both tilted laws share the compact support with densities bounded uniformly above and away from zero on $0 \le t \le t_0$, Step~1--2 of Theorem~\ref{thm:binary} holds uniformly across $t \in [0, t_0]$ with $d_0 = u^2/(1+\nu u)$. We strengthen~\eqref{eq:ld_growth} under $\Prob_t$: whenever $\nu u \ge a_0 > 0$ and $u$ is large, for every $0 < \delta < 1/4$ and unit vector $v$,
+\begin{equation}\label{eq:sharp_drift_ld}
+\Prob_t\big(\log\|Y_m v\| < (1-\delta)\nu m/2\big) \le C_\delta e^{-c_\delta m/d_0}.
+\end{equation}
+To prove~\eqref{eq:sharp_drift_ld}, take $n = \lceil A d_0\rceil$ pairs ($A \ge 1$ fixed), order coordinates so the $+\nu$-drift zero-energy diagonal is first, and expand the $(1,1)$ entry of $Y_{2n}$ over paths switching coordinates at an even number $p$ of steps ($D_E = -\log|E| \in [u, 2u]$). Every $p$-switch path carries common sign $(-1)^{p/2}$ and log-modulus within $C(p + n e^{-2u})$ of its score $F = \sum_{j=1}^n \alpha_j s_j - p D_E$ ($\alpha_j \in \{\pm 1\}$; $F = S_n$ at $p=0$). Fix $\zeta > 0$: if $n \le \kappa u^2$ ($\kappa$ small), centered fluctuations stay $\le u/8$ with probability $\ge 1-\zeta$, so every switch pair loses $\ge 3u/4$ and $p=0$ dominates. For $\kappa u^2 < n \le (A+1)u^2$, fix $M$ large: splitting into $M$ bins shows every interval of length $\le n/M$ has $|\sum s_j| \le u/4$ with probability $\ge 1-\zeta$, so deleting any two switches within $n/M$ raises $F$ by $\ge 3u/2$; hence every near-optimal path has $\le P = M+2$ switches separated by $> n/M$, while paths with $p > P$ lose $\ge 3u(p-P)/4$. Any two spaced paths with distinct even switch counts $p \neq p' \le P$ disagree in sign on an entire bin of a fixed $20M$-bin partition without switching inside it. For opposite signs on a bin, conditional on exterior steps, the difference of restricted score maxima equals a constant plus twice a bin sum $Z$ of $l \ge c_{\kappa,M} u^2$ i.i.d.\ steps. Because each step's characteristic function obeys $|\phi(x)| \le e^{-c x^2}$ near $0$, averaging $\exp(i(x+x')(Z-y)/b)$ ($x, x' \sim \mathrm{Unif}[-1,1]$, $b = L\log u$) yields $\Prob(|Z-y| \le b) \le C\E\sinc^2((Z-y)/b) \le C' b/\sqrt{l} \to 0$ uniformly in $y$. A union bound over the finitely many bin/count pairs shows that outside probability $\zeta + o(1)$, a single count $p \le P$ beats every other count by $> L\log u$ ($L > 2P+5$), precluding cancellation and giving $\log\|Y_{2n}\| \ge S_n - C_{A,\zeta}$. Letting $\zeta \downarrow 0$ yields $\E_t\log\|Y_{2n}\| \ge n\nu - o(u)$. Prepending an independent dispersion prefix of length $l$ (Step~1 of Theorem~\ref{thm:binary} with tolerance $\beta \ll \delta$) and applying~\eqref{eq:Vm_exp} with the Taylor negative-moment step of Theorem~\ref{thm:binary} establishes~\eqref{eq:sharp_drift_ld}.
+
+\textbf{Step 3: Full-distance node mesh, likelihood integration, and recurrence.} Assume $\nu \to 0$ and $\nu\sqrt{R} \to \infty$. On the central core $|E| \le e^{-U}$ ($U \le \sqrt{R}$ largest dyadic), the two length-$r_0$ arms at $z_{-1}$ both have mean $\nu r_0/2$ and variance $O(R)$, while directed falls exceed $U/16$ with probability $\le C(1+R\nu^2)e^{-c\nu U} \to 0$ (grid test of Theorem~\ref{thm:density}); normalized perturbation expansion and~\eqref{eq:det_decay} bound the core launch projection by $C e^{-(1-\delta/8)\nu r_0/2}$ with tilted probability $1 - o(1)$. On each low band $u < U$, set $k = m(1+\nu u)/u^2$ and $H_* = \max\{(1-\delta/4)\nu m/2, c_0 m/u\}$ ($c_0$ small). Place nodes $z_{x_j - 1}$ at spacing $m$ across $|j| \le J$ (tilted interior) and spacing $m' = \lceil K m(1+\nu u)\rceil$ for $J < |j| \le 8J$ (untilted exterior; $m'=m, k=m, H_*=c_0 m$ in the compact band). By~\eqref{eq:sharp_drift_ld} (interior) and~\eqref{eq:ld_growth} (exterior, for $K$ large), every link stretches unit vectors by $\ge H_* + \theta k u$ outside probability $C e^{-ck}$. Truncating determinants at $e^{-u/2}$ (cutting any interface bond at rank cost $\le 2$) gives box-measurable closed exceptional sets per node with expected endpoint count $O(1+k)$; because nodes at index distance $\ge 2$ use disjoint bonds, no pair at distance $\ge 2$ intersects outside probability $C_J(1+k)e^{-ck}$. Thus, on an event of tilted probability $1 - o(1)$ (also controlling exterior prefix norms by $e^{C_2 k u}$ via~\eqref{eq:Vm_exp}), at every energy at most two adjacent interior nodes are exceptional. For any normalized eigenvector and any target $R \le |x| \le 4R$ (closest inner node $j \in [J, 5J]$), iterating the non-exceptional contraction $\|z_{x_\ell - 1}\| \le C e^{-H_*}(\|z_{x_{\ell-1}-1}\| + \|z_{x_{\ell+1}-1}\|)$ to the nearest exceptional or end node ($l_0 + l_j \ge J - 1$) and summing over orthonormal eigenvectors yields $\sum_\psi |\psi(0)\psi(x)| \le C_J \exp[-(J-1)(H_* - \log(2C)) + C_2 k u]$. Choosing $J$ large before $R$ and summing bands yields $\Prob_t(B_R \le e^{-(1-\delta)\nu R/2}) \to 1$.
+
+Now set $t = (1+\gamma)h/(\sigma^2 R)$ with $(1-\delta)(1+\gamma) > 1$. The likelihood $L_R$ on the $2r_0$ tilted bonds satisfies $\E_t\log L_R = r_0\sigma^2 t^2 + O(R t^3)$ and $\Var_t(\log L_R) \le C R t^2$, so for any $\lambda > (1+\gamma)^2/\sigma^2$, $\Prob_t(B_R \le e^{-h},\, \log L_R \le \lambda h^2/R) \to 1$. Integrating $L_R^{-1}$ gives $\Prob(B_R \le e^{-h}) \ge (1-o(1)) e^{-\lambda h^2/R}$; letting $\gamma \downarrow 0$ and $\lambda \downarrow 1/\sigma^2$ completes~\eqref{eq:mod_dev}. Finally, for the lower half of~\eqref{eq:lil_upper}, take $0 < d < \sigma$, super-exponential radii $R_a = (a!)^2$ ($\log\log R_a / \log a \to 1$), $h_a = d\sqrt{R_a\log\log R_a}$, and $(1+\gamma)^2 d^2/\sigma^2 < \beta < 1$. Removing the tilt on $[-R_{a-1}, R_{a-1}-1]$ alters probabilities by $O((R_{a-1}t_a^2)^{1/2}) = o(1)$, leaving independent outer likelihoods $W_a$ with $\Prob_{t_a}(\log W_a \le \beta\log a) \to 1$. The truncated variables $Z_a = W_a\one_{\{W_a \le a^\beta\}}$ are independent under $\Prob$ with $\E Z_a \to 1$, $\E Z_a^2 \le a^\beta$, and $\E[Z_a \one_{\{B_{R_a} > e^{-h_a}\}}] \to 0$; averaging over $n \le a < 2n$ gives $\Var(n^{-1}\sum Z_a) \le (2n)^\beta/n \to 0$, forcing $B_{R_a} \le e^{-h_a}$ infinitely often a.s. Taking $d \uparrow \sigma$ and intersecting over $i \in \Z$ proves~\eqref{eq:lil_upper}.
+\end{proof}
+
+\section{Reflected-Brownian square-root law and open-boundary jump}\label{sec:brownian}
+
+We now determine the exact scaling distribution of the damped shell attenuation on the $\sqrt{R}$ scale and prove that truncating both arms at $2R$ strictly increases its cubic lower-tail coefficient.
+
+For $t > 0$ and $\lambda_{\mathrm{b}} = \pi^2\sigma^2/(2a^2)$, write $p_t(x,y) = a^{-1} + (2/a)\sum_{n\ge 1} e^{-\lambda_{\mathrm{b}} n^2 t}\cos(n\pi x/a)\cos(n\pi y/a)$ and $q_t(x,y) = (2/a)\sum_{n\ge 1} e^{-\lambda_{\mathrm{b}} n^2 t}\sin(n\pi x/a)\sin(n\pi y/a)$ for the reflected and two-wall-killed Brownian transition densities on $[0,a]$ with variance rate $\sigma^2$, and set $g_{\mathrm{k}}(x) = \partial_y q_1(x, 0)$.
+
+\begin{theorem}[Reflected-Brownian limit and strict open-boundary cubic jump]\label{thm:brownian}
+Under Theorem~\ref{thm:lil}, suppose $D_R/\sqrt{R} \to a \in (0, \infty)$ is deterministic and define
+\begin{equation}\label{eq:ZR_def}
+Z_R = -\frac{1}{\sqrt{R}}\log\max_{R \le |j| \le 2R} |\xi_j(e^{-D_R})|
+\end{equation}
+for either the infinite chain or two i.i.d.\ open arms of length $2R$ around launch $0$. Then $Z_R$ converges in distribution (and jointly when both share inner bonds) to the atomless variable
+\begin{equation}\label{eq:Z_limit}
+Z = 2\max_{i=1,2} y_i - \max_{i=1,2}(y_i - K_i - d_i),
+\end{equation}
+where on each independent arm $i \in \{1, 2\}$, $Y_i(t) = Y_i(0) + W_i(t) + L_i(t) - U_i(t)$ is Brownian motion of variance rate $\sigma^2$ reflected on $[0, a]$ for $t \in [0, 2]$ (started at $Y_i(0) = 0$ for open ends and independent uniform on $[0, a]$ for infinite arms), $y_i = Y_i(2)$, $K_i = (L_i + U_i)(2) - (L_i + U_i)(1)$, and $d_i = \min_{0 \le t \le 1}\min(Y_i(t), a - Y_i(t))$ (so $d_i = 0$ at open ends). For every $a, \sigma > 0$,
+\begin{equation}\label{eq:cubic_tail}
+\Prob(Z \le z) = C_{\mathrm{cub}} z^3 + o(z^3) \quad (z \downarrow 0), \qquad
+C_{\mathrm{cub}} = \frac{4}{3} f_{\mathrm{end}}\int_0^a h_{\mathrm{hit}}(x) g_{\mathrm{k}}(x)\,dx, \qquad
+C_{\mathrm{open}} > C_\infty > 0,
+\end{equation}
+where $(f_{\mathrm{end}}, h_{\mathrm{hit}}(x)) = (p_2(0,0),\, p_1(0,x))$ for open ends at $2R$ and $(1/a,\, a^{-1}[1 - \int_0^a q_1(v,x)\,dv])$ for infinite arms. Furthermore, for open arms of length $2R + 2\lfloor sR/2\rfloor$ ($s > 0$ fixed), the limiting distribution replaces $Y_i(0)$ by $p_s(0,x)\,dx$ and differs from the infinite limit in total variation by at most
+\begin{equation}\label{eq:tv_bound}
+\min\!\left(1,\, 2\sum_{n\ge 1} e^{-\lambda_{\mathrm{b}} n^2 s}\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1: Exact inward variables and Skorokhod reflection stability.} Set $r = \sqrt{R}$, $\eta = e^{-D_R}$, $a_R = D_R/r$. In the positive gauge, writing $\xi_j = (-i)^{|j|} t_j$ gives positive amplitudes $t_j$ obeying $c_{j-1} t_{j-1} = \eta t_j + c_j t_{j+1}$ off the source, $\eta t_0 + \sum_i c_{i,0} t_{i,1} = \eta$ at the source, and inward elimination $t_{j+1}/t_j = c_j/h_{j+1}$ with $h_k = \eta + c_k^2/h_{k+1}$ ($h_{\mathrm{end}} = \eta$ at an open end; the ratios converge to infinite arms by finite-range approximation and $\eta \le h_k \le \eta + b_+^2/\eta$). Grouping even-odd pairs at distance $2n$ as $u_n = t_{2n}$, $v_n = c_{2n} t_{2n+1}$ ($s_n = \log(c_{2n}/c_{2n+1})$) yields the exact inward step
+\begin{equation}\label{eq:inward_step}
+v_n = e^{s_n}(v_{n+1} + \eta u_{n+1}), \qquad u_n = e^{-s_n} u_{n+1} + \eta v_n / c_{2n}^2,
+\end{equation}
+with physical central value $t_0 = \eta/(\eta + \sum_i v_{i,0}/u_{i,0})$. At an even open end, replacing initial $(1,0)$ by $(1,\eta)$ keeps $(u,v)$ within factors of $2$ and shifts scaled logs by $O(1/r)$. In scaled coordinates $Y = (D_R + \log(v/u))/(2r)$ and $M = (\log u + \log v)/(2r)$ (inward time step $2/R$, linearly interpolated),~\eqref{eq:inward_step} reads $l = (2r)^{-1}\log(1 + e^{-2rY})$, $T_{\mathrm{s}} = Y + s_n/r + l$, $b_{\mathrm{s}} = (2r)^{-1}\log(1 + c_{2n}^{-2} e^{2r(T_{\mathrm{s}} - a_R)})$, $Y' = T_{\mathrm{s}} - b_{\mathrm{s}}$, and $M' = M + l + b_{\mathrm{s}}$, with $-C/r \le Y \le a_R + C/r$. Outside any fixed $\epsilon$-neighborhood of $\{0, a_R\}$, the pushes $l, b_{\mathrm{s}}$ total $O(r e^{-2r\epsilon})$.
+
+For any continuous driver $w$ ($w(0)=0$) and start in $[0,a]$, consider mesh approximations whose drivers converge uniformly to $w$ and whose outside pushes vanish: absorbing outside pushes into the driver leaves pushes supported within $o(1)$ of their walls, so on any subinterval where driver oscillation is $< a/3$, only one wall can push and its push increment is bounded by the driver oscillation plus $o(1)$, giving uniform equicontinuity and subsequential convergence to a solution of $Y = Y(0) + w + L - U$. Uniqueness holds because on any component where $Y^{(1)} > Y^{(2)}$, $L^{(1)}$ and $U^{(2)}$ are constant so $Y^{(1)} - Y^{(2)}$ cannot increase; thus the reflection map is unique and continuous on uniform-path compacta. Inward sums of $s_n/r$ have independent centered steps of variance $2\sigma^2/R$ and third moment $O(R^{-3/2})$, so finite-dimensional distributions converge to variance-$\sigma^2$ Brownian motion $W$ by third-order Gaussian replacement, while fourth-moment bounds $\E|\Delta W_R|^4 \le C(\Delta t)^2$ yield tightness in $C[0,2]$. Hence $(Y, M - M(0))$ converges jointly in law to $(Y_i, L_i + U_i)$.
+
+\textbf{Step 2: Boundary laws, shell reconstruction, and absence of atoms.} The reflected density $p_t(x,y)$ follows from the projected cell-center symmetric walk ($\cos(n\pi x/a)$ eigenfunctions); the killed density $q_t(x,y)$ follows by stopping the martingale $e^{\lambda_{\mathrm{b}} n^2 v}\sin(n\pi(x+W(v))/a)$ at exit from $(0,a)$. On an extended arm of scaled length $s > 0$, uniform convergence on compacta gives the initial law $p_s(0,x)\,dx$ at distance $2R$, whose total variation from $a^{-1}\,dx$ is $\frac{1}{2}\int_0^a |p_s(0,x)-1/a|\,dx \le \sum_{n\ge 1} e^{-\lambda_{\mathrm{b}} n^2 s}$; replacing one independent arm at a time yields~\eqref{eq:tv_bound}, and letting $s \to \infty$ (uniformly over bounded far-end starts in $[-C/r, a_R + C/r]$) proves independent uniform starts on infinite arms. Because $r^{-1}\max(\log u, \log v) = M + |Y - a_R/2| + O(1/r)$, the shell maximum converges to $M(0) + (L_i + U_i)(1) + a/2 - d_i$ (the last wall contact achieves the final push and maximal deviation), the central amplitude $r^{-1}\log u_0$ to $M(0) + (L_i + U_i)(2) + a/2 - y_i$ (where the common initial offset $M(0) = -a/2$ cancels identically in the difference), and $-r^{-1}\log t_0 = 2\max(0, y_1, y_2) + O(1/r)$, proving~\eqref{eq:Z_limit} jointly. Because $(y_1, y_2)$ are a.s.\ interior, on an event of probability $1$ both paths avoid walls on $[2-1/m, 2]$ for some $m \ge 2$, making $Z$ an affine combination of independent free Gaussian endpoints and hence atomless.
+
+\textbf{Step 3: Exact cubic coefficient and strict inequality.} The union of the arm-$1$ event $\{y_1 + K_1 + d_1 \le z,\; y_2 \le (z + y_1 - K_1 - d_1)/2\}$ and its arm-$2$ symmetric copy equals $\{Z \le z\}$. Condition on unit $[0,1]$ of arm~$1$ ($Y_1(1) = x$) and write $w_1(v) = x + W_1(1+v) - W_1(1)$ ($v \in [0,1]$, $w_1 = w_1(1)$). On the arm-$1$ event, $d_1 \le z$, $|w_1| \le z$, and $w_1(v) \in [-z, a+z]$ (killed-kernel probability $O(z^2)$ uniformly in $x$), while $y_2 \le z$ independently costs $O(z)$; thus $0 < d_1 \le z$ contributes $o(z^3)$ and dual arm overlap costs $O(z^4)$. When $d_1 = 0$, capping $\max_v w_1(v) \le a$ alters the probability by $O(z^4)$ (disagreements stay in $[-z, a+z]$, hit $a-z$, and end in $[-z, z]$, bounded by the difference of killed kernels on $[-z, a+z]$ and $[-z, a-z]$ times $O(z)$ for $y_2$). Without upper hits, $K_1 = \max(0, -\min_v w_1(v))$ and $y_1 = w_1 + K_1$, reducing the arm-$1$ test to $-z \le w_1 \le z$, $\min_v w_1(v) \ge -b$ ($b = (z-w_1)/2$), and $y_2 \le (z+w_1)/2$. The shifted killed density on $[0, a+b]$ at $(x+b, w_1+b)$ expands uniformly as $\frac{z+w_1}{2} g_{\mathrm{k}}(x) + O(z^2)$. Multiplying by the independent arm-$2$ factor $f_{\mathrm{end}}(z+w_1)/2 + O(z^2)$, integrating over $w_1 \in [-z, z]$ ($\int_{-z}^z (\frac{z+w}{2})^2\,dw = 2z^3/3$) and $x \in [0, a]$, and doubling proves~\eqref{eq:cubic_tail}.
+
+To prove $C_{\mathrm{open}} > C_\infty > 0$, observe that $p_2(0,0) > 1/a$ and $0 < h_{\mathrm{hit}}^\infty(x) \le 1/a$. Pairing cosine modes $m$ of $p_1(0,x) - 1/a$ against sine modes $n$ of $g_{\mathrm{k}}(x)$ vanishes for like parity and uses $\frac{n^2}{n^2-m^2} + \frac{m^2}{m^2-n^2} = 1$ for opposite parity, yielding
+\begin{equation}\label{eq:strict_gap_67}
+\int_0^a \big[p_1(0,x) - a^{-1}\big] g_{\mathrm{k}}(x)\,dx
+= \frac{8}{a^2}\sum_{\substack{1 \le m < n \\ m + n \text{ odd}}} e^{-\lambda_{\mathrm{b}}(m^2 + n^2)} > 0.
+\end{equation}
+Multiplying $p_2(0,0) > 1/a$ by $\int p_1 g_{\mathrm{k}} > a^{-1}\int g_{\mathrm{k}} > \int h_{\mathrm{hit}}^\infty g_{\mathrm{k}} > 0$ establishes $C_{\mathrm{open}} > C_\infty > 0$.
+\end{proof}
+
+\begin{corollary}[Simultaneous shrinking-threshold cubic limit]\label{cor:shrink}
+In both geometries of Theorem~\ref{thm:brownian} with $D_R = a\sqrt{R}$, for any deterministic sequence $b_R > 0$ obeying $R^{1/4}\log^2 R = o(b_R)$ and $b_R = o(\sqrt{R})$,
+\begin{equation}\label{eq:shrink_cubic}
+\Prob\big(C_R^{\mathrm{damp}} \ge e^{-b_R}\big) \sim C_{\mathrm{cub}}\,b_R^3 / R^{3/2}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+We establish a coupling with $\Prob(|Z_R - Z| > C_* R^{-1/4}\log^2 R) \le R^{-3}$ for all large $R$. First couple the inward driver on $C_1 R\log R$ pairs to a variance-$\sigma^2$ Brownian motion $W$ starting at $0$: draw two independent bonds per pair without ordering them, let $d = |\log(c/c')|$, stop $W$ from its current position upon first moving by $\pm d/\sqrt{R}$, and place the larger bond in the numerator on a positive exit and in the denominator on a negative exit. Reflection symmetry preserves the exact i.i.d.\ bond law, while stopping the martingale $W^2 - \sigma^2 t$ gives i.i.d.\ durations $\tau_n$ with $\E(\tau_n \mid d) = d^2/(R\sigma^2)$, mean $\E\tau_n = 2/R$, and geometric tail $\Prob(R\tau_n > k \mid d) \le (1-p)^k$. By stopped exponential bounds, cumulative clock times match mesh times within $B R^{-1/2}\log R$ outside probability $O(R^{-5})$; dividing $[0, 2C_1\log R + 2]$ into intervals of that length bounds Brownian oscillation by $e_R = C R^{-1/4}\log R$, giving sup-norm driver error $\le e_R$. Absorbing discrete pushes farther than $5\log R/\sqrt{R}$ from $\{0, a_R\}$ (total $O(R^{-8})$) into the driver leaves all remaining pushes within $\rho = C\log R/\sqrt{R}$ of their walls; on any component where discrete and continuous reflected outputs differ by $> 2\rho$, the difference grows by at most $2 e_R$, giving uniform output closeness $O(e_R)$. Splitting $[0, 2]$ into $\lceil B'\log R\rceil$ subintervals (so Brownian oscillation stays $< a/8$ on each outside probability $O(R^{-5})$) ensures at most one wall pushes per subinterval, yielding individual push error $O(e_R\log R)$ and shell reconstruction error $O(e_R\log R)$. For infinite arms, running an independent exterior block of $\lceil B'' R\log R\rceil$ pairs forces coalescence of the clipped discrete reflection with a stationary uniform-start reflection outside probability $O(R^{-5})$ (each unit interval has positive probability of displacement $> a$), matching starts at distance $2R$ to $O(e_R)$. Substituting $z = b_R/\sqrt{R} \gg R^{-1/4}\log^2 R$ into~\eqref{eq:cubic_tail} proves~\eqref{eq:shrink_cubic}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_quenched_attenuation_scaling.pdf}
+\caption{Quenched single-sample attenuation and open-boundary reflection jump (Theorems~\ref{thm:quenched} and~\ref{thm:brownian}). (a)~Median and $10$--$90\%$ sample range of the unscaled attenuation $\tilde{Z}_R = \sqrt{R}\,Z_R = -\log\max_{R \le |j| \le 2R}|\xi_j(e^{-\sqrt{R}})|$ across $R \in \{64, 256, 1024, 2048\}$ ($256$ realizations) for binary $\{0.5, 2\}$ and variance-matched uniform log bonds, tracking $1.05\sqrt{R}$. (b)~Paired open ($2R$) minus extended ($14R$) hit-fraction jump at $a=2$, $Z_R \le 1$ ($512$ pairs per radius; sample means $0.207$--$0.260$), compared with the direct reflected-Brownian Monte Carlo evaluation of~\eqref{eq:Z_limit} ($0.2366 \pm 0.0026$ from $30{,}000$ paired paths at step $1/1500$).}
+\label{fig:quenched_jump}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_reflected_law_and_cubic_tail.pdf}
+\caption{Certified reflected-Brownian cubic lower tail and open-extension crossover (Theorem~\ref{thm:brownian}). (a)~Fifty-digit ARB rescaled cubic coefficients $\sigma^3 C_{\mathrm{open}}$ versus $\sigma^3 C_\infty$ from~\eqref{eq:cubic_tail} across $a/\sigma \in [0.8, 5.0]$ (dots mark $a=2, \sigma=\log 2$, where $C_{\mathrm{open}} = 0.718666 > C_\infty = 0.168006$, a $4.28\times$ open-end enhancement). (b)~Exponential total-variation decay~\eqref{eq:tv_bound} as extra arm length $sR$ grows ($s=12$ gives $0.00163$).}
+\label{fig:cubic_tv}
+\end{figure}
+
+\begin{proposition}[Exact inward Parseval identity and adjacent-neighbor parity bound]\label{prop:parity}
+For any finite open scalar chain with launch at site $0$, left/right outward bonds $c_{L,k}, c_{R,k} > 0$, and damping $\eta > 0$, the exact inward elimination $h_k = \eta + c_k^2/h_{k+1}$ ($h_{\mathrm{end}} = \eta$) and positive amplitudes $t_k = |\xi_k(\eta)|$ satisfy
+\begin{equation}\label{eq:parity_exact}
+\sum_{\mathrm{all\ sites}} t_k^2 = t_0, \qquad
+t_{R,1} \le \frac{\eta c_{R,0}}{\eta^2 + c_{R,0}^2},
+\end{equation}
+and analogously for $t_{L,1}$. Consequently, on a binary alphabet $\{c_-, c_+\}$, the maximal adjacent-neighbor modulus is strictly capped by $\max_{c \in \{c_-, c_+\}} \eta c/(\eta^2 + c^2)$ independently of all outer bonds, capping adjacent-neighbor hits at zero whenever the detection threshold exceeds this bound while permitting parity-selective hits once $\eta$ sweeps across $c_+$.
+\end{proposition}
+
+\begin{proof}
+The first identity is $\RePart\langle \delta_0, \xi\rangle = \|\xi\|^2$ from $(\eta + iH)\xi = \eta\delta_0$ and $\xi_k = (-i)^{|k|} t_k$ with $t_k > 0$. For the second, eliminating both arms gives $t_{R,1} = t_0 c_{R,0}/h_{R,1} = \eta c_{R,0}/[h_{R,1}(\eta + c_{L,0}^2/h_{L,1}) + c_{R,0}^2]$. Since $h_{R,1} \ge \eta$ and $c_{L,0}^2/h_{L,1} \ge 0$, the denominator is at least $\eta^2 + c_{R,0}^2$, proving~\eqref{eq:parity_exact}.
+\end{proof}
+
+\section{Disordered photonic waveguide experimental protocols}\label{sec:protocol}
+
+The dimerization crossover, unfiltered first moment, open-boundary reflection jump, and two-damping-rate parity switch can be measured directly in evanescently coupled femtosecond-laser-written waveguide lattices. Kondakci et al.~\cite[Fig.~1, p.~2]{Kondakci16} fabricated a disordered photonic lattice of $101$ identical waveguides of length $Z = 4.9\;\mathrm{cm}$ probed at wavelength $\lambda = 780\;\mathrm{nm}$, with average inter-waveguide spacing $17\;\mu\mathrm{m}$ giving nearest-neighbor reference coupling $C \approx 1.1\;\mathrm{cm}^{-1}$ ($CZ = 5.39$). \phantomsection\label{def:wg_proto}Calibrating spacing versus coupling on two-guide structures enables four concrete single-guide-launch protocols in this exact geometry, where uniform propagation loss cancels under intensity normalization while differential loss, diagonal shifts, and next-nearest links are calibrated separately:
+
+\begin{enumerate}
+\item \textbf{$101$-guide dimerization crossover.} Draw independent $u_n \sim \mathrm{Unif}[0.5, 1.5]$ on bonds $n = 0, \ldots, 99$, set $C_n = C u_n(1 + (-1)^n \delta)/\sqrt{1+\delta^2}$ (preserving mean squared coupling), launch on central guide $50$, and record the output power percentage $100P$ in the shell $6 \le |j - 50| \le 12$ at $Z = 4.9\;\mathrm{cm}$. Independent diagonalization ($512$ arrays per setting) predicts $100P = 36.63\%$, $23.16\%$, and $6.76\%$ at $\delta = 0, 0.25, 0.45$, yielding a $13.47$-point drop from $\delta = 0$ to $0.25$ with projected disorder standard error $2.58$ points for $64$ independent arrays per arm (Figure~\ref{fig:wg_moments}(a)).
+\item \textbf{$100$-guide direct first-moment measurement.} Use $100$ guides (complete two-site cells) and average the output mean absolute displacement $\sum_j |j-i|\,|U(z)_{ji}|^2$ over all $100$ launches and uniformly in $z \in [0, 4.9\;\mathrm{cm}]$ (implementing $M_1(CZ)$ of Theorem~\ref{thm:density} with no phase reference; $100$ midpoint longitudinal bins incur quadrature error $< 0.004$ guides). For the dimerized uniform law, $M_1(4.9\;\mathrm{cm})$ falls from $2.547$ ($\delta = 0$) to $2.052$ ($\delta = 0.25$) and $1.451$ ($\delta = 0.45$); for unbiased binary couplings $C(1 \pm a)$ ($0.44$--$1.76\;\mathrm{cm}^{-1}$ at $a = 0.6$, testing Theorem~\ref{thm:binary}), $M_1$ drops from $3.313$ (clean $a=0$) to $2.890, 2.065, 1.428$ guides at $a = 0.2, 0.4, 0.6$ (Figure~\ref{fig:wg_moments}(b)).
+\item \textbf{Paired nested open-boundary arrays.} For each binary draw ($0.44$ and $1.76\;\mathrm{cm}^{-1}$), write a paired short ($4R+1$ guides) and long ($8R+1$ guides) array sharing identical nominal inner bonds ($R = 2, 3, 4$) with central launch. Measuring the paired short-minus-long shell power ($R \le |j| \le 2R$) at $4.9\;\mathrm{cm}$ yields positive open-boundary reflection jumps of $+8.73 \pm 1.76$, $+2.42 \pm 0.67$, and $+0.87 \pm 0.26$ percentage points (projected $64$-pair standard errors; Figure~\ref{fig:wg_parity}(a)).
+\item \textbf{$9$-guide two-damping-rate parity switch.} On $9$ guides with binary couplings $0.44$ and $1.76\;\mathrm{cm}^{-1}$ ($0.40 C$ and $1.60 C$ in units of $C = 1.1\;\mathrm{cm}^{-1}$), coherently integrate the complex fields on the two immediate neighbors of the central launch against $\eta e^{-\eta t}$ over dimensionless time $t \in [0, CZ] = [0, 5.39]$ (with couplings and $\eta$ measured in units of $C$) and evaluate $\max(|\xi_{-1}|, |\xi_{+1}|)$ against threshold $0.425$. Across all $256$ nominal binary words, the finite-horizon integral cut at $CZ = 5.39$ attains a $256$-word maximum of $0.39061$ ($0\%$ hits) at $\eta = 0.8$ (consistent with the infinite-horizon Proposition~\ref{prop:parity} cap $0.40000$ for couplings $0.40 C, 1.60 C$) and unlocks a $256$-word maximum of $0.48427$ ($25\%$ exact hits, corresponding to one strong incident bond followed outward by a weak bond and opposite weak incident bond) at $\eta = 1.6$ (Figure~\ref{fig:wg_parity}(b)).
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_waveguide_dimerization_moments.pdf}
+\caption{Photonic waveguide predictions matched to Kondakci et al.~\cite{Kondakci16} ($Z = 4.9\;\mathrm{cm}$, $\lambda = 780\;\mathrm{nm}$, $C = 1.1\;\mathrm{cm}^{-1}$, $CZ = 5.39$). (a)~$101$-guide central-launch output power $100P$ in shell $6 \le |j-50| \le 12$ versus dimerization contrast $\delta$ (bars project $64$ independent arrays per setting). (b)~$100$-guide exact length-averaged first moment $M_1(4.9\;\mathrm{cm})$ across dimerized uniform bonds ($\delta$) and unbiased binary couplings $C(1\pm a)$.}
+\label{fig:wg_moments}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_paired_boundary_and_parity_probe.pdf}
+\caption{Finite-length boundary reflection and coherent parity selection ($CZ = 5.39$, binary couplings $0.44$ and $1.76\;\mathrm{cm}^{-1}$). (a)~Paired nested array shell-power jump $\Delta(100P)$ (short $4R+1$ minus long $8R+1$ guides, $R=2,3,4$; bars project $64$ pairs). (b)~Exact $256$-word neighbor hit fraction ($\ge 0.425$, shaded sensitivity band $0.415$--$0.435$) on $9$ guides versus damping $\eta$ (in units of $C$), switching sharply from $0\%$ at $\eta=0.8$ to $25\%$ at $\eta=1.6$ (Proposition~\ref{prop:parity}).}
+\label{fig:wg_parity}
+\end{figure}
+
+\section{Independent certified verification}\label{sec:numerics}
+
+All algebraic identities, rational transfer/parity bounds, reflected-Brownian cubic constants, exact spectral time averages, binary upper-bidiagonal QR SVDs, vectorized inward eliminations, and waveguide protocols were independently implemented and verified from scratch in \texttt{code/verify\_and\_plot.py}. Table~\ref{tab:l05_checks} summarizes the certified results (full records in \texttt{data/verification\_summary.json}).
+
+\begin{table}[t]
+\centering
+\caption{Summary of independent ARB, exact rational, and tight-binding verifications (\texttt{code/verify\_and\_plot.py}).}
+\label{tab:l05_checks}
+\small
+\begin{tabular}{@{}p{0.46\textwidth}p{0.48\textwidth}@{}}
+\toprule
+Verification target & Certified outcome \\
+\midrule
+$50$-digit ARB $2$-channel strip calibration (Sec.~\ref{sec:strip}) & $\E\log\|\diag(4,1)Oe_1\| = \log(5/2)$ (err $1.72\times 10^{-54}$) \\
+$50$-digit ARB cubic tails \& TV bound (Thm.~\ref{thm:brownian}) & $a=2, \sigma=\log 2$: $C_{\mathrm{open}} = 0.718666$, $C_\infty = 0.168006$ ($4.278\times$, GL-$64$ quad err $7.77\times 10^{-16}$); TV($s=12$) $= 0.001629$ \\
+Exact rational transfer and determinant audit (Thm.~\ref{thm:binary}) & All $1{,}792$ length-$8$ binary splits $\times 5$ energies ($8{,}960$ checks) PASS ($0$ errors) \\
+Exact rational inward parity and Parseval audit (Prop.~\ref{prop:parity}) & All $4{,}096$ length-$12$ binary words $\times 2$ damping rates ($\eta \in \{1/9, 5/3\}$, $8{,}192$ checks) PASS ($0$ errors) \\
+Exact spectral moment formula vs.\ $96$-node $\exp(-itH)$ (Thm.~\ref{thm:density}) & Max discrepancy $1.95\times 10^{-14}$; $N=96, h=60$: $M_1 = 3.411$ (crit) vs.\ $2.979$ (detuned) \\
+Coupled strip shell and ballistic counterexample (Thm.~\ref{thm:strip}, Prop.~\ref{prop:ballistic}) & Scalar $h^2 L_V \in [0.876, 1.056]$, strip $2$-ch $[0.397, 0.757]$; ballistic $m_1(14) = 3.107$ vs.\ coupled $2.551$ \\
+Binary QR SVD and vectorized inward elimination (Thms.~\ref{thm:binary}, \ref{thm:quenched}, \ref{thm:brownian}) & Max elim.\ err $8.88\times 10^{-16}$, log-det err $1.39\times 10^{-13}$; $R=2048$ open$-$ext gap $+0.207$ (bin), $+0.231$ (unif) vs.\ RBM MC $0.2366 \pm 0.0026$ \\
+Kondakci waveguide protocols ($101/100/9$ guides, Sec.~\ref{sec:protocol}) & $101$-guide $36.63\% \to 6.76\%$; $100$-guide $M_1$ $2.547 \to 1.451$; paired $+8.73\%$; $9$-guide $0\% \to 25\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Open problems}\label{sec:open}
+
+Three natural problems remain open: (i)~establishing matching unfiltered upper bounds for genuinely coupled multi-channel chiral strips ($d \ge 2$) once decoupled ballistic sub-channels (Proposition~\ref{prop:ballistic}) are ruled out by irreducibility or Furstenberg-type simplicity; (ii)~identifying the sharp asymptotic prefactor of the annealed first moment $M_1(T)/\log\log T$ and verifying whether it depends on the bond law solely through $\sigma$; and (iii)~determining whether the unrestricted time supremum $A_R$ admits an exact nondegenerate scaling distribution at the $\sqrt{R}$ scale analogous to the damped reflected-Brownian law of Theorem~\ref{thm:brownian}.
+
+\clearpage
+\section*{Code and data availability}
+All live-verified citation records (\texttt{data/\allowbreak verified\_\allowbreak refs.json}), the self-contained ARB, rational, and tight-binding verification and six-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and machine-readable verification outputs (\texttt{data/\allowbreak verification\_\allowbreak summary.json}) are posted at \url{https://github.com/yspennstate/critical-hopping-resonant-transport}. A description of the Math Brain method is at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Acknowledgments}
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+A Codex agent (OpenAI, \texttt{gpt-6.3-astra}, high reasoning effort, 24 December 2026, run on a remote research host) drafted the initial mathematical proofs and preliminary exploratory calculations. A Gemini agent (Google, Antigravity, \texttt{gemini-4-\allowbreak neon-\allowbreak xhigh}, 25 December 2026) re-verified all arXiv and Crossref citation records via live API queries, downloaded and checked verbatim the primary disordered-waveguide benchmark article of Kondakci and collaborators~\cite{Kondakci16}, implemented and executed from scratch the self-contained \texttt{python-flint} ARB, exact rational, and tight-binding verification and six-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and prepared and revised the LaTeX manuscript and linked notation table. Two independent Claude agents (Anthropic, \texttt{claude-\allowbreak sonnet-5-6}, high reasoning effort, 26 December 2026) conducted independent cold blind mathematical reviews of the proofs, with one also auditing the style and figures; their review findings guided revisions to the manuscript and verification code. No interactive theorem prover was used. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\clearpage
+
+\begin{thebibliography}{99}
+
+\bibitem{Bagrets21}
+D.~Bagrets, K.~W.~Kim, S.~Barkhofen, S.~De, J.~Sperling, C.~Silberhorn, A.~Altland, and T.~Micklitz,
+\emph{Probing the topological Anderson transition with quantum walks},
+Phys.\ Rev.\ Research \textbf{3} (2021), 023183, doi:10.1103/PhysRevResearch.3.023183, \texttt{arXiv:2102.01176}.
+
+\bibitem{BF97}
+L.~Balents and M.~P.~A.~Fisher,
+\emph{Delocalization transition via supersymmetry in one dimension},
+Phys.\ Rev.\ B \textbf{56} (1997), 12970--12991, doi:10.1103/physrevb.56.12970.
+
+\bibitem{BMF00}
+P.~W.~Brouwer, E.~Racine, A.~Furusaki, Y.~Hatsugai, Y.~Morita, and C.~Mudry,
+\emph{Zero modes in the random hopping model},
+Phys.\ Rev.\ B \textbf{66} (2002), 014204, doi:10.1103/physrevb.66.014204.
+
+\bibitem{Dyson53}
+F.~J.~Dyson,
+\emph{The Dynamics of a Disordered Linear Chain},
+Phys.\ Rev.\ \textbf{92} (1953), 1331--1338, doi:10.1103/physrev.92.1331.
+
+\bibitem{ER78}
+T.~P.~Eggarter and R.~Riedinger,
+\emph{Singular behavior of tight-binding chains with off-diagonal disorder},
+Phys.\ Rev.\ B \textbf{18} (1978), 569--575, doi:10.1103/physrevb.18.569.
+
+\bibitem{EM08}
+F.~Evers and A.~D.~Mirlin,
+\emph{Anderson transitions},
+Rev.\ Mod.\ Phys.\ \textbf{80} (2008), 1355--1417, doi:10.1103/revmodphys.80.1355.
+
+\bibitem{Fisher94}
+D.~S.~Fisher,
+\emph{Random antiferromagnetic quantum spin chains},
+Phys.\ Rev.\ B \textbf{50} (1994), 3799--3821, doi:10.1103/physrevb.50.3799.
+
+\bibitem{Kondakci16}
+H.~E.~Kondakci, L.~Martin, R.~Keil, A.~Perez-Leija, A.~Szameit, A.~F.~Abouraddy, D.~N.~Christodoulides, and B.~E.~A.~Saleh,
+\emph{Hanbury Brown and Twiss anticorrelation in disordered photonic lattices},
+Phys.\ Rev.\ A \textbf{94} (2016), 021804(R), doi:10.1103/PhysRevA.94.021804, \texttt{arXiv:1609.07543}.
+
+\bibitem{KL11}
+P.~L.~Krapivsky and J.~M.~Luck,
+\emph{Dynamics of a quantum particle in low-dimensional disordered systems with extended states},
+J.\ Stat.\ Mech.\ (2011), P02031, doi:10.1088/1742-5468/2011/02/P02031, \texttt{arXiv:1101.2101}.
+
+\bibitem{MSB26}
+D.~Markovic and H.~Schulz-Baldes,
+\emph{Logarithmic transport at topological phase transitions of one-dimensional chiral quantum systems},
+preprint (2026), \texttt{arXiv:2609.28688}.
+
+\bibitem{MSHP14}
+I.~Mondragon-Shem, T.~L.~Hughes, J.~Song, and E.~Prodan,
+\emph{Topological Criticality in the Chiral-Symmetric AIII Class at Strong Disorder},
+Phys.\ Rev.\ Lett.\ \textbf{113} (2014), 046802, doi:10.1103/PhysRevLett.113.046802, \texttt{arXiv:1311.5233}.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+
+\bibitem{BrainFramework}
+Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+
+\end{thebibliography}
+
+\clearpage
+\section*{Table of Notation}\label{sec:notation}
+
+Every recurring symbol and named convention used in the manuscript is listed below, with separate entries where the same letter denotes distinct objects across sections.
+
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Definition \\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Definition \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$d$, $D_j$, $A_j$, $B$, $\mu$ & Strip width, i.i.d.\ hopping matrices, norm bound, and detuning & \hyperref[sec:strip]{Sec.~\ref*{sec:strip}} & \hyperref[eq:model_H]{Eq.~(\ref*{eq:model_H})} \\
+$Q$, $H$, $U(t)$, $F_j$, $R_j$ & Off-diagonal block, chiral Hamiltonian, propagator, QR frame, and upper factor & \hyperref[sec:strip]{Sec.~\ref*{sec:strip}} & \hyperref[eq:model_H]{Eq.~(\ref*{eq:model_H})} \\
+$X_j$, $v$, $P_j$, $L_V(f; T)$ & Log diagonal $\log R_{j,11}$, its variance, cell projection, and averaged transport kernel & \hyperref[sec:strip]{Sec.~\ref*{sec:strip}} & \hyperref[eq:qr_hyp]{Eq.~(\ref*{eq:qr_hyp})} \\
+$S_w$, $F$, $V(t)$, $h$, $J_h$ & Coherent time-averaging filter, filtered kernel, $\log T$, and resonant shell & \hyperref[sec:strip]{Sec.~\ref*{sec:strip}} & \hyperref[eq:LV_def]{Eq.~(\ref*{eq:LV_def})} \\
+$S_i'$, $G$, $m$, $g_{\mathrm{p}}$, $s_0$, $L_0$, $R_0$ & Directed log walk, segment inverse, segment length, profile, smallest singular value, and cores & \hyperref[sec:strip]{Sec.~\ref*{sec:strip}} & \hyperref[eq:G_comp]{Eq.~(\ref*{eq:G_comp})} \\
+$D_R'$, $A_R'(t)$, $w_R(r)$ & Phase-twist operator, instantaneous commutator norm, and $4\sin^2(r/(2R))$ & \hyperref[sec:strip]{Sec.~\ref*{sec:strip}} & \hyperref[eq:low_count]{Eq.~(\ref*{eq:low_count})} \\
+$M_q(T)$, $B_q(L)$, $L_{\mathrm{eff}}$ & Unfiltered $q$-th physical moment, piecewise scaling function, and effective scale & \hyperref[sec:scalar]{Sec.~\ref*{sec:scalar}} & \hyperref[eq:Bq_def]{Eq.~(\ref*{eq:Bq_def})} \\
+$P_I$, $D_R(f)$, $I_u$, $Z_J$, $\nu$ & Spectral projection, squared distance tail, dyadic band, local mass bound, and $|\mu|$ & \hyperref[sec:scalar]{Sec.~\ref*{sec:scalar}} & \hyperref[eq:band_tails]{Eq.~(\ref*{eq:band_tails})} \\
+$Q_I(i,j)$, $G^+(E)$, $B(b)$, $Y_m$ & Eigenfunction sum, right resolvent, single-step transfer matrix, and $m$-step product & \hyperref[sec:scalar]{Sec.~\ref*{sec:scalar}} & \hyperref[eq:site_avg]{Eq.~(\ref*{eq:site_avg})} \\
+$a_0$, $\omega(k)$, $m_1(t)$ & Decoupled second-channel coupling, Bloch dispersion, and instantaneous first moment & \hyperref[sec:scalar]{Sec.~\ref*{sec:scalar}} & \hyperref[prop:ballistic]{Prop.~\ref*{prop:ballistic}} \\
+$w$, $d_0$, $m$, $m_2$, $V_m$, $s_1$, $z_i$, $p_{a:b}$ & Band scale, effective step, arm/block lengths, prefix bound, block size, state vector, and determinant & \hyperref[sec:nodensity]{Sec.~\ref*{sec:nodensity}} & \hyperref[eq:binary_tail]{Eq.~(\ref*{eq:binary_tail})} \\
+$A_R(i)$, $U_*$, $S_m$, $F_{\mathrm{q}}$, $\xi(\eta)$ & Shell supremum amplitude, dyadic cutoff, even log walk, core barrier, and damped launch & \hyperref[sec:quenched]{Sec.~\ref*{sec:quenched}} & \hyperref[eq:quenched_AR]{Eq.~(\ref*{eq:quenched_AR})} \\
+$B_R$, $Y_q$, $s$, $R$, $S_j$, $w_{2j}$, $G_R(g)$, $\pi_a$ & Annular norm, maximal moment, $\sqrt{R}$, radius, log walk, trial vector, forced-transfer event, and $f_a^2/2^a$ & \hyperref[sec:envelopes]{Sec.~\ref*{sec:envelopes}} & \hyperref[eq:rare_prob]{Eq.~(\ref*{eq:rare_prob})} \\
+$\sigma$, $h_R$, $C_R^{\mathrm{damp}}$, $D_R$, $\ell$, $\zeta$, $M$, $L_R$, $H_*$ & Bond log std.\ dev., threshold, damped max, damping, cumulant, tolerance, bins, likelihood, and stretch & \hyperref[sec:envelopes]{Sec.~\ref*{sec:envelopes}} & \hyperref[eq:mod_dev]{Eq.~(\ref*{eq:mod_dev})} \\
+$\lambda_{\mathrm{b}}$, $D_R$, $p_t$, $q_t$, $g_{\mathrm{k}}$ & Brownian rate, damping scale $D_R \sim a\sqrt{R}$, reflected/killed densities, and wall derivative & \hyperref[sec:brownian]{Sec.~\ref*{sec:brownian}} & \hyperref[thm:brownian]{Thm.~\ref*{thm:brownian}} \\
+$Z_R$, $\tilde{Z}_R$, $Z$, $Y_i$, $K_i$, $d_i$, $w_1$ & Rescaled/unscaled ($\sqrt{R}Z_R$) attenuation, reflected limit, path, push, wall distance, and second-unit path & \hyperref[sec:brownian]{Sec.~\ref*{sec:brownian}} & \hyperref[eq:ZR_def]{Eq.~(\ref*{eq:ZR_def})} \\
+$C_{\mathrm{cub}}$, $C_{\mathrm{open}}$, $C_\infty$, $u_n$, $v_n$ & Cubic lower-tail coefficients (general, open $2R$, infinite) and inward pair variables & \hyperref[sec:brownian]{Sec.~\ref*{sec:brownian}} & \hyperref[eq:cubic_tail]{Eq.~(\ref*{eq:cubic_tail})} \\
+$h_k$, $t_k$, $b_R$ & Inward elimination variables, damped moduli $|\xi_k|$, and shrinking log threshold & \hyperref[sec:brownian]{Sec.~\ref*{sec:brownian}} & \hyperref[eq:parity_exact]{Eq.~(\ref*{eq:parity_exact})} \\
+$Z$, $C$, $C_n$, $\delta$, $a$, $100P$ & Waveguide length, reference/site couplings, dimerization, binary contrast, and shell power & \hyperref[sec:protocol]{Sec.~\ref*{sec:protocol}} & \hyperref[def:wg_proto]{p.~\pageref*{def:wg_proto}} \\
+\end{longtable}
+
+\end{document}

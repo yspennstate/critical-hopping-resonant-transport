@@ -1,0 +1,94 @@
+{
+  "arb_certificates": {
+    "two_channel_cal_err": 1.7230882110808604e-54,
+    "C_open_a2_log2": 0.71866577,
+    "C_inf_a2_log2": 0.16800643,
+    "ratio_open_inf": 4.277609,
+    "quad_crosscheck_err": 7.771561172376096e-16,
+    "tv_bound_s12": 0.00162919
+  },
+  "rational_audits": {
+    "transfer_splits_passed": 8960,
+    "parity_parseval_words_passed": 8192
+  },
+  "transport": {
+    "quad_mom_err": 1.9539925233402755e-14,
+    "N96_h60_M1_crit": 3.4114,
+    "N96_h60_M1_det": 2.9787,
+    "N96_h60_M2_crit": 80.467,
+    "N96_h60_M2_det": 38.134,
+    "scalar_shell_h4_h12": [
+      1.0559,
+      0.876
+    ],
+    "strip2_shell_h4_h12": [
+      0.7573,
+      0.3971
+    ],
+    "bal_t14_vs_crit": [
+      3.1067,
+      2.5512
+    ]
+  },
+  "quenched_and_binary": {
+    "max_elim_err": 8.881784197001252e-16,
+    "max_logdet_err": 1.3855583347321954e-13,
+    "R2048_binary_med_Z": 46.731,
+    "R2048_unif_med_Z": 48.172,
+    "R2048_binary_gap": 0.207,
+    "R2048_unif_gap": 0.2305,
+    "rbm_limit": {
+      "n_paths": 30000,
+      "steps_per_unit": 1500,
+      "p_open": 0.40326666666666666,
+      "p_inf": 0.16666666666666666,
+      "gap": 0.2366,
+      "se": 0.0026299177625552254
+    }
+  },
+  "waveguide_protocols": {
+    "protA_delta_0_025_045": [
+      36.63,
+      23.16,
+      6.76
+    ],
+    "protB_dim_0_025_045": [
+      2.547,
+      2.052,
+      1.451
+    ],
+    "protB_bin_0_02_04_06": [
+      3.313,
+      2.89,
+      2.065,
+      1.428
+    ],
+    "protC": {
+      "2": {
+        "short_pct": 47.211,
+        "long_pct": 38.478,
+        "diff_pct": 8.733,
+        "se64_pct": 1.758
+      },
+      "3": {
+        "short_pct": 32.646,
+        "long_pct": 30.222,
+        "diff_pct": 2.424,
+        "se64_pct": 0.673
+      },
+      "4": {
+        "short_pct": 18.789,
+        "long_pct": 17.921,
+        "diff_pct": 0.868,
+        "se64_pct": 0.261
+      }
+    },
+    "protD_summary": {
+      "max_08": 0.39061,
+      "max_16": 0.48427,
+      "hit_08": 0.0,
+      "hit_16": 0.25
+    }
+  },
+  "elapsed_seconds": 171.42
+}

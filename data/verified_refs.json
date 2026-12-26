@@ -1,0 +1,155 @@
+{
+  "arxiv": [
+    {
+      "id": "1609.07543v1",
+      "published": "2016-09-24",
+      "authors": [
+        "H. Esat Kondakci",
+        "Lane Martin",
+        "Robert Keil",
+        "Armando Perez-Leija",
+        "Alexander Szameit",
+        "Ayman F. Abouraddy",
+        "Demetrios N. Christodoulides",
+        "Bahaa E. A. Saleh"
+      ],
+      "title": "Hanbury Brown and Twiss anticorrelation in disordered photonic lattices",
+      "journal_ref": "Phys. Rev. A 94, 021804(R) (2016)",
+      "doi": "10.1103/PhysRevA.94.021804"
+    },
+    {
+      "id": "1101.2101v2",
+      "published": "2011-01-11",
+      "authors": [
+        "P. L. Krapivsky",
+        "J. M. Luck"
+      ],
+      "title": "Dynamics of a quantum particle in low-dimensional disordered systems with extended states",
+      "journal_ref": "J. Stat. Mech. (2011) P02031",
+      "doi": "10.1088/1742-5468/2011/02/P02031"
+    },
+    {
+      "id": "2102.01176v2",
+      "published": "2021-02-01",
+      "authors": [
+        "Dmitry Bagrets",
+        "Kun Woo Kim",
+        "Sonja Barkhofen",
+        "Syamsundar De",
+        "Jan Sperling",
+        "Christine Silberhorn",
+        "Alexander Altland",
+        "Tobias Micklitz"
+      ],
+      "title": "Probing the topological Anderson transition with quantum walks",
+      "journal_ref": "Phys. Rev. Research 3, 023183 (2021)",
+      "doi": "10.1103/PhysRevResearch.3.023183"
+    },
+    {
+      "id": "1311.5233v2",
+      "published": "2013-11-20",
+      "authors": [
+        "Ian Mondragon-Shem",
+        "Juntao Song",
+        "Taylor L. Hughes",
+        "Emil Prodan"
+      ],
+      "title": "Topological Criticality in the Chiral-Symmetric AIII Class at Strong Disorder",
+      "journal_ref": "Phys. Rev. Lett. 113, 046802 (2014)",
+      "doi": "10.1103/PhysRevLett.113.046802"
+    },
+    {
+      "id": "2609.28688v1",
+      "published": "2026-09-23",
+      "authors": [
+        "Dragan Markovic",
+        "Hermann Schulz-Baldes"
+      ],
+      "title": "Logarithmic transport at topological phase transitions of one-dimensional chiral quantum systems",
+      "journal_ref": "",
+      "doi": ""
+    }
+  ],
+  "crossref": [
+    {
+      "key": "Dyson53",
+      "year": 1953,
+      "authors": [
+        "Freeman J. Dyson"
+      ],
+      "journal": "Physical Review",
+      "volume": "92",
+      "page": "1331-1338",
+      "doi": "10.1103/physrev.92.1331",
+      "title": "The Dynamics of a Disordered Linear Chain"
+    },
+    {
+      "key": "ER78",
+      "year": 1978,
+      "authors": [
+        "T. P. Eggarter",
+        "R. Riedinger"
+      ],
+      "journal": "Physical Review B",
+      "volume": "18",
+      "page": "569-575",
+      "doi": "10.1103/physrevb.18.569",
+      "title": "Singular behavior of tight-binding chains with off-diagonal disorder"
+    },
+    {
+      "key": "Fisher94",
+      "year": 1994,
+      "authors": [
+        "Daniel S. Fisher"
+      ],
+      "journal": "Physical Review B",
+      "volume": "50",
+      "page": "3799-3821",
+      "doi": "10.1103/physrevb.50.3799",
+      "title": "Random antiferromagnetic quantum spin chains"
+    },
+    {
+      "key": "BF97",
+      "year": 1997,
+      "authors": [
+        "Leon Balents",
+        "Matthew P. A. Fisher"
+      ],
+      "journal": "Physical Review B",
+      "volume": "56",
+      "page": "12970-12991",
+      "doi": "10.1103/physrevb.56.12970",
+      "title": "Delocalization transition via supersymmetry in one dimension"
+    },
+    {
+      "key": "BMF00",
+      "year": 2002,
+      "authors": [
+        "P. W. Brouwer",
+        "E. Racine",
+        "A. Furusaki",
+        "Y. Hatsugai",
+        "Y. Morita",
+        "C. Mudry"
+      ],
+      "journal": "Physical Review B",
+      "volume": "66",
+      "page": "",
+      "doi": "10.1103/physrevb.66.014204",
+      "title": "Zero modes in the random hopping model"
+    },
+    {
+      "key": "EM08",
+      "year": 2008,
+      "authors": [
+        "Ferdinand Evers",
+        "Alexander D. Mirlin"
+      ],
+      "journal": "Reviews of Modern Physics",
+      "volume": "80",
+      "page": "1355-1417",
+      "doi": "10.1103/revmodphys.80.1355",
+      "title": "Anderson transitions"
+    }
+  ]
+}
