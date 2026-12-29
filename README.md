@@ -7,7 +7,7 @@ Self-contained mathematical proofs, exact rational and arbitrary-precision (`pyt
 ## Contents
 
 - `tex/main.tex` — Complete LaTeX source (7 Theorems, 1 Corollary, 2 Propositions, 6 vector PDF figures, live-verified bibliography, and linked Table of Notation).
-- `tex/main.pdf` — Compiled manuscript.
+- [`tex/main.pdf`](tex/main.pdf) — Compiled manuscript.
 - `tex/figures/fig1_strip_transport_and_moments.pdf` through `fig6_paired_boundary_and_parity_probe.pdf` — Publication-grade vector figures generated directly by `code/verify_and_plot.py`.
 - `code/verify_and_plot.py` — Independent verification and figure-generation script using 50-digit `python-flint` ARB arithmetic, exact `fractions.Fraction` transfer/parity audits, LAPACK QR singular-value decompositions (`gesvd`), exact spectral time integration, vectorized inward elimination, direct reflected-Brownian Monte Carlo evaluation of Theorem 7, and Kondakci-geometry photonic waveguide simulations.
 - `data/verified_refs.json` — Live-verified arXiv and Crossref citation records.
